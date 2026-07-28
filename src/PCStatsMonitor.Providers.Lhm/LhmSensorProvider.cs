@@ -38,6 +38,7 @@ public sealed class LhmSensorProvider : ISensorProvider
     // Identity strings
     private string _cpuName = "Unknown CPU";
     private string _gpuName = "Unknown GPU";
+    private string _moboName = "Unknown Motherboard";
 
     public ProviderCapabilities Capabilities { get; } = new()
     {
@@ -169,6 +170,8 @@ public sealed class LhmSensorProvider : ISensorProvider
                 _cpuName = hw.Name;
             if (LhmSensorMap.GpuTypes.Contains(hw.HardwareType) && _gpuName == "Unknown GPU")
                 _gpuName = hw.Name;
+            if (hw.HardwareType == HardwareType.Motherboard && _moboName == "Unknown Motherboard")
+                _moboName = hw.Name;
 
             ProcessHardware(hw, group);
 
@@ -240,11 +243,12 @@ public sealed class LhmSensorProvider : ISensorProvider
 
     public HardwareIdentity? ResolveIdentity(string domain) => domain switch
     {
-        "CPU"     => new HardwareIdentity("CPU",     "CPU",     _cpuName),
-        "GPU"     => new HardwareIdentity("GPU",     "GPU",     _gpuName),
-        "Memory"  => new HardwareIdentity("Memory",  "System",  "System Memory"),
-        "Storage" => new HardwareIdentity("Storage", "Storage", "NVMe Drive"),
-        _         => null,
+        "CPU"        => new HardwareIdentity("CPU",        "CPU",     _cpuName),
+        "GPU"        => new HardwareIdentity("GPU",        "GPU",     _gpuName),
+        "Memory"     => new HardwareIdentity("Memory",     "System",  "System Memory"),
+        "Storage"    => new HardwareIdentity("Storage",    "Storage", "NVMe Drive"),
+        "Motherboard"=> new HardwareIdentity("Motherboard","",  _moboName),
+        _            => null,
     };
 
     public ValueTask DisposeAsync()

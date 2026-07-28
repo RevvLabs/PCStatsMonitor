@@ -14,11 +14,13 @@ public sealed record SensorSnapshot(
     HardwareIdentity Gpu,
     HardwareIdentity Memory,
     HardwareIdentity Storage,
+    HardwareIdentity Motherboard,
     ImmutableDictionary<MetricKind, double> Metrics,
     ImmutableArray<DriveReading> Drives)
 {
     public static readonly SensorSnapshot Empty = new(
         0, 0,
+        HardwareIdentity.Unknown,
         HardwareIdentity.Unknown,
         HardwareIdentity.Unknown,
         HardwareIdentity.Unknown,

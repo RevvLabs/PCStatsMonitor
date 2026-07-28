@@ -51,6 +51,7 @@ public sealed class SensorPump : IDisposable
     private HardwareIdentity _gpuId = HardwareIdentity.Unknown;
     private HardwareIdentity _memId = HardwareIdentity.Unknown;
     private HardwareIdentity _stoId = HardwareIdentity.Unknown;
+    private HardwareIdentity _moboId = HardwareIdentity.Unknown;
 
     /// <summary>
     /// Fired on the pump thread after each snapshot is published. Caller is responsible
@@ -124,9 +125,10 @@ public sealed class SensorPump : IDisposable
             _gpuId = p.ResolveIdentity("GPU") ?? _gpuId;
             _memId = p.ResolveIdentity("Memory") ?? _memId;
             _stoId = p.ResolveIdentity("Storage") ?? _stoId;
+            _moboId = p.ResolveIdentity("Motherboard") ?? _moboId;
         }
-        _log.LogInformation("Hardware: CPU={Cpu} GPU={Gpu} MEM={Mem} STO={Sto}",
-            _cpuId, _gpuId, _memId, _stoId);
+        _log.LogInformation("Hardware: CPU={Cpu} GPU={Gpu} MEM={Mem} STO={Sto} MOBO={Mobo}",
+            _cpuId, _gpuId, _memId, _stoId, _moboId);
     }
 
     private void PumpLoop()
@@ -232,7 +234,7 @@ public sealed class SensorPump : IDisposable
                 var snap = new SensorSnapshot(
                     tick,
                     DateTime.UtcNow.Ticks,
-                    _cpuId, _gpuId, _memId, _stoId,
+                    _cpuId, _gpuId, _memId, _stoId, _moboId,
                     builder.ToImmutable(),
                     drives);
 

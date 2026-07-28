@@ -36,6 +36,13 @@
                        LetterSpacing="2.5"
                        Foreground="#6E7176"
                        VerticalAlignment="Center"/>
+            <TextBlock Text="{CompiledBinding MotherboardName}"
+                       FontSize="10"
+                       Foreground="#8FA3B8"
+                       VerticalAlignment="Center"
+                       Margin="12,0,0,0"
+                       TextTrimming="CharacterEllipsis"
+                       MaxWidth="250"/>
           </StackPanel>
 
           <!-- Live indicator -->
