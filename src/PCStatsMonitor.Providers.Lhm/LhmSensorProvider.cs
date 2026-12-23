@@ -17,6 +17,10 @@ public sealed class LhmSensorProvider : ISensorProvider
 {
     private readonly ILogger<LhmSensorProvider> _log;
     private Computer? _computer;
+    private IReadOnlyList<IHardware> _hardware = [];
+
+    // Sensor count per AMD device at the last binding pass — see AmdSensorsChanged
+    private readonly Dictionary<IHardware, int> _amdSensorCounts = new();
 
     // Cached readings — written only from the pump thread, read from TryRead (also pump thread).
     private readonly Dictionary<MetricKind, double> _cache = new();
@@ -69,13 +73,47 @@ public sealed class LhmSensorProvider : ISensorProvider
                 sub.Update();
         }
 
-        BuildBindings();
+        Attach(_computer.Hardware.ToList());
         return ValueTask.CompletedTask;
     }
 
+    /// <summary>Binds sensors on already-updated hardware. Separate from InitializeAsync
+    /// so tests can supply fake hardware.</summary>
+    internal void Attach(IReadOnlyList<IHardware> hardware)
+    {
+        _hardware = hardware;
+        BuildBindings();
+    }
+
+    private static bool IsAmdCpu(IHardware hw) =>
+        hw.HardwareType == HardwareType.Cpu
+        && hw.Identifier.ToString().StartsWith("/amdcpu", StringComparison.Ordinal);
+
+    private static bool IsAmd(IHardware hw) => hw.HardwareType == HardwareType.GpuAmd || IsAmdCpu(hw);
+
+    /// <summary>
+    /// Discrete GPUs first, then Radeon graphics built into a Ryzen, then Intel graphics.
+    /// Integrated Radeons are named "AMD Radeon(TM) Graphics", "AMD Radeon 780M Graphics", etc.
+    /// </summary>
+    private static int BindingRank(IHardware hw) => hw.HardwareType switch
+    {
+        HardwareType.GpuIntel => 2,
+        HardwareType.GpuAmd when hw.Name.TrimEnd().EndsWith("Graphics", StringComparison.OrdinalIgnoreCase) => 1,
+        _ => 0,
+    };
+
+    /// <summary>
+    /// LHM's AMD classes only add a sensor once it first returns data (Radeon telemetry starts
+    /// asynchronously; Ryzen temperature needs the shared PCI mutex), so sensors can appear
+    /// after the initial binding pass.
+    /// </summary>
+    private bool AmdSensorsChanged() =>
+        _amdSensorCounts.Any(entry => entry.Key.Sensors.Length != entry.Value);
+
     private void BuildBindings()
     {
-        if (_computer == null) return;
+        _bindings.Clear();
+        _amdSensorCounts.Clear();
 
         // Initialise group buckets
         foreach (MetricGroup g in Enum.GetValues(typeof(MetricGroup)))
@@ -123,6 +161,12 @@ public sealed class LhmSensorProvider : ISensorProvider
                         _bindings.RemoveAll(b => b.Hardware == hw && b.Kind == MetricKind.CpuTempPackage);
                         _log.LogDebug("Overriding CpuTempPackage binding with canonical CPU Package sensor");
                     }
+                    else if (sameHwBound && kind == MetricKind.GpuTempCore && hw.HardwareType == HardwareType.GpuAmd
+                             && sensor.Name.Equals("GPU Core", StringComparison.OrdinalIgnoreCase))
+                    {
+                        _bindings.RemoveAll(b => b.Hardware == hw && b.Kind == MetricKind.GpuTempCore);
+                        _log.LogDebug("Overriding GpuTempCore hot spot binding with GPU Core sensor");
+                    }
                     else
                     {
                         continue;
@@ -145,12 +189,20 @@ public sealed class LhmSensorProvider : ISensorProvider
 
                 _log.LogDebug("Bound: {HwName}/{SensorName} → {Kind}", hw.Name, sensor.Name, kind);
             }
+
+            if (IsAmd(hw))
+            {
+                _amdSensorCounts[hw] = hw.Sensors.Length;
+                // Keep polling even with nothing bound yet, so late sensors can show up
+                if (!addedToGroup)
+                    _hardwareByGroup[group].Add(hw);
+            }
         }
 
-        // Process integrated Intel GPU last so a discrete GPU (Nvidia/Amd), if present,
+        // Process integrated GPUs last so a discrete GPU (Nvidia/Amd), if present,
         // always wins the first-seen GpuLoad/GpuTempCore/etc. bindings regardless of
         // whatever order LHM happens to enumerate adapters in on a given machine.
-        var orderedHardware = _computer.Hardware.OrderBy(hw => hw.HardwareType == HardwareType.GpuIntel ? 1 : 0);
+        var orderedHardware = _hardware.OrderBy(BindingRank);
 
         foreach (var hw in orderedHardware)
         {
@@ -184,8 +236,6 @@ public sealed class LhmSensorProvider : ISensorProvider
 
     public void Refresh(MetricGroup group)
     {
-        if (_computer == null) return;
-
         // Update only hardware whose cadence group matches
         if (!_hardwareByGroup.TryGetValue(group, out var hardwareList)) return;
 
@@ -196,13 +246,25 @@ public sealed class LhmSensorProvider : ISensorProvider
                 sub.Update();
         }
 
+        if (AmdSensorsChanged())
+            BuildBindings();
+
         // Read bound sensors into cache.
         // For multi-bind kinds the first non-zero reading (in binding/priority order) wins.
         var multiBindWritten = new HashSet<MetricKind>();
-        foreach (var (_, sensor, kind, isRamAvailable) in _bindings)
+        foreach (var (hardware, sensor, kind, isRamAvailable) in _bindings)
         {
             if (!sensor.Value.HasValue) continue;
             double val = sensor.Value.Value;
+
+            // When the PawnIO driver is missing or a register read fails, LHM's Ryzen code
+            // publishes 0 (or NaN) instead of null. Drop it so the PDH/WMI fallbacks are used.
+            if (kind is MetricKind.CpuTempPackage or MetricKind.CpuClock
+                && IsAmdCpu(hardware) && !(double.IsFinite(val) && val > 0))
+            {
+                _cache.Remove(kind);
+                continue;
+            }
 
             if (isRamAvailable)
             {

@@ -25,17 +25,19 @@ public static class LhmSensorMap
         { new(HardwareType.Cpu, SensorType.Temperature, "Core Average"),       MetricKind.CpuTempPackage },
         { new(HardwareType.Cpu, SensorType.Temperature, "CPU Cores"),          MetricKind.CpuTempPackage },
         { new(HardwareType.Cpu, SensorType.Temperature, "Core #1"),            MetricKind.CpuTempPackage },
-        // AMD Ryzen: LHM reports "Tdie" (junction temp) or "Tctl/Tdie" (offset-adjusted)
-        { new(HardwareType.Cpu, SensorType.Temperature, "Tdie"),               MetricKind.CpuTempPackage },
-        { new(HardwareType.Cpu, SensorType.Temperature, "Tctl/Tdie"),          MetricKind.CpuTempPackage },
-        { new(HardwareType.Cpu, SensorType.Temperature, "CPU Die"),            MetricKind.CpuTempPackage },
+        // AMD Ryzen (LHM Amd17Cpu.cs): most parts expose a single "Core (Tctl/Tdie)". The few
+        // with a Tctl offset (1600X/1700X/1800X, 2700X, Threadripper 1900/2900) expose
+        // "Core (Tctl)" + "Core (Tdie)" instead; only Tdie is the real die temperature, so
+        // Tctl is deliberately left unmapped.
+        { new(HardwareType.Cpu, SensorType.Temperature, "Core (Tctl/Tdie)"),   MetricKind.CpuTempPackage },
+        { new(HardwareType.Cpu, SensorType.Temperature, "Core (Tdie)"),        MetricKind.CpuTempPackage },
 
         // Load — prefer Total
         { new(HardwareType.Cpu, SensorType.Load, "CPU Total"),                 MetricKind.CpuLoad },
         { new(HardwareType.Cpu, SensorType.Load, "Total"),                     MetricKind.CpuLoad },
 
-        // Clock — Core #1 is the reference clock; Intel hybrid CPUs (Arrow/Meteor Lake)
-        // name cores "P-Core #N" / "E-Core #N" instead
+        // Clock — Core #1 is the reference clock ("CPU Core #1" on Intel, "Core #1" on AMD
+        // Ryzen); Intel hybrid CPUs (Arrow/Meteor Lake) use "P-Core #N" / "E-Core #N" instead
         { new(HardwareType.Cpu, SensorType.Clock, "CPU Core #1"),              MetricKind.CpuClock },
         { new(HardwareType.Cpu, SensorType.Clock, "Core #1"),                  MetricKind.CpuClock },
         { new(HardwareType.Cpu, SensorType.Clock, "P-Core #1"),                MetricKind.CpuClock },
@@ -76,7 +78,10 @@ public static class LhmSensorMap
         { new(HardwareType.GpuNvidia, SensorType.SmallData, "GPU Memory Used"), MetricKind.GpuMemUsedBytes },
 
         // ── GPU AMD ──────────────────────────────────────────────────────────
+        // "GPU Core" is the edge sensor; "GPU Hot Spot" is used only when a card has no edge
+        // reading (LhmSensorProvider replaces it as soon as "GPU Core" is available)
         { new(HardwareType.GpuAmd, SensorType.Temperature, "GPU Core"),        MetricKind.GpuTempCore },
+        { new(HardwareType.GpuAmd, SensorType.Temperature, "GPU Hot Spot"),    MetricKind.GpuTempCore },
         { new(HardwareType.GpuAmd, SensorType.Load, "GPU Core"),               MetricKind.GpuLoad },
         { new(HardwareType.GpuAmd, SensorType.Load, "D3D 3D"),                MetricKind.GpuLoad },
         { new(HardwareType.GpuAmd, SensorType.Clock, "GPU Core"),              MetricKind.GpuClock },
