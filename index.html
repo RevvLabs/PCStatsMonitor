@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PC Stats Monitor: hardware gauges and an FPS overlay for Windows</title>
+<meta name="description" content="Live CPU, GPU, memory and storage gauges, plus a click-through FPS overlay for your games. Free and open source for Windows 10 and 11.">
+<meta name="theme-color" content="#0F0F10">
+<meta property="og:type" content="website">
+<meta property="og:title" content="PC Stats Monitor">
+<meta property="og:description" content="Live hardware gauges and a click-through FPS overlay for Windows. Free and open source.">
+<meta property="og:url" content="https://revvlabs.github.io/PCStatsMonitor/">
+<meta property="og:image" content="https://revvlabs.github.io/PCStatsMonitor/dashboard.png">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="style.css">
+<script src="app.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top wrap">
+  <a class="mark" href="./"><b>PC STATS</b> MONITOR</a>
+  <nav aria-label="Main">
+    <a class="opt" href="#overlay">Overlay</a>
+    <a class="opt" href="#fps">FPS counter</a>
+    <a class="opt" href="#install">Install</a>
+    <a href="https://github.com/RevvLabs/PCStatsMonitor">GitHub</a>
+  </nav>
+</header>
+
+<main id="main">
+  <section class="hero wrap">
+    <div class="pitch">
+      <h1>See what your PC is doing.</h1>
+      <p class="lede">Live gauges for your CPU, GPU, memory and storage, and an FPS overlay that sits on top of your game.</p>
+      <a class="download" data-download href="https://github.com/RevvLabs/PCStatsMonitor/releases/latest">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M6.5 10 12 15.5 17.5 10M4 20.5h16"/></svg>
+        Download for Windows
+      </a>
+      <p class="fine"><span data-release>Latest release</span>. Windows 10 or 11, 64-bit. Free and open source.</p>
+    </div>
+
+    <div class="demo">
+      <div class="app" id="app" role="group" aria-label="Dashboard demo with simulated numbers">
+        <div class="titlebar"><span class="mark"><b>PC STATS</b> MONITOR</span><span class="live">LIVE</span></div>
+        <div class="cards" id="cards"></div>
+      </div>
+      <div class="try">
+        <fieldset class="seg" id="workload">
+          <legend>Give it some work</legend>
+          <label><input type="radio" name="work" value="idle"><span>Idle</span></label>
+          <label><input type="radio" name="work" value="game" checked><span>Gaming</span></label>
+          <label><input type="radio" name="work" value="render"><span>Rendering</span></label>
+        </fieldset>
+        <label class="switch"><input type="checkbox" id="potato"><span>Potato mode</span></label>
+        <label class="switch"><input type="checkbox" id="mono"><span>Monotone</span></label>
+      </div>
+      <p class="fine">This demo uses simulated numbers. Potato mode and Monotone are real settings: one drops the rings and animation to save resources, the other drops the color.</p>
+    </div>
+  </section>
+
+  <section id="overlay">
+    <div class="wrap intro">
+      <h2>Your stats, on top of the game</h2>
+      <p>The overlay never takes focus, and clicks pass straight through it. Set it up here the way you would in the app.</p>
+    </div>
+    <div class="scene" id="scene">
+      <canvas id="game" role="img" aria-label="A small car driving past mountains at dusk, standing in for a game"></canvas>
+      <div class="pill" id="pill" data-pos="top-right"></div>
+    </div>
+    <form class="wrap controls" id="controls" aria-label="Overlay settings">
+      <fieldset>
+        <legend>Position</legend>
+        <div class="monitor">
+          <label><input type="radio" name="pos" value="top-left"><span class="vh">Top left</span></label>
+          <label><input type="radio" name="pos" value="top-center"><span class="vh">Top center</span></label>
+          <label><input type="radio" name="pos" value="top-right" checked><span class="vh">Top right</span></label>
+          <label><input type="radio" name="pos" value="bottom-left"><span class="vh">Bottom left</span></label>
+          <label><input type="radio" name="pos" value="bottom-center"><span class="vh">Bottom center</span></label>
+          <label><input type="radio" name="pos" value="bottom-right"><span class="vh">Bottom right</span></label>
+        </div>
+      </fieldset>
+      <div class="stack">
+        <fieldset class="seg"><legend>Size</legend>
+          <label><input type="radio" name="size" value="small"><span>Small</span></label>
+          <label><input type="radio" name="size" value="medium" checked><span>Medium</span></label>
+          <label><input type="radio" name="size" value="large"><span>Large</span></label>
+        </fieldset>
+        <fieldset class="seg"><legend>Corners</legend>
+          <label><input type="radio" name="corner" value="99px" checked><span>Pill</span></label>
+          <label><input type="radio" name="corner" value=".76em"><span>Rounded</span></label>
+          <label><input type="radio" name="corner" value="0"><span>Rectangle</span></label>
+        </fieldset>
+      </div>
+      <div class="stack">
+        <fieldset class="seg"><legend>Background</legend>
+          <label><input type="radio" name="bg" value="13 13 15" checked><span>Dark</span></label>
+          <label><input type="radio" name="bg" value="0 0 0"><span>Black</span></label>
+          <label><input type="radio" name="bg" value="27 36 48"><span>Slate</span></label>
+          <label><input type="radio" name="bg" value="none"><span>None</span></label>
+        </fieldset>
+        <label class="range">Opacity <output id="opacityOut">90%</output>
+          <input type="range" name="opacity" min="0" max="100" value="90"></label>
+      </div>
+      <fieldset class="checks">
+        <legend>Show</legend>
+        <label class="switch"><input type="checkbox" name="fps" checked><span>FPS</span></label>
+        <label class="switch"><input type="checkbox" name="cpu" checked><span>CPU</span></label>
+        <label class="switch"><input type="checkbox" name="gpu" checked><span>GPU</span></label>
+        <label class="switch"><input type="checkbox" name="ram" checked><span>RAM</span></label>
+        <label class="switch"><input type="checkbox" name="disk"><span>Disk</span></label>
+        <label class="switch"><input type="checkbox" name="temps" checked><span>Temperatures</span></label>
+        <label class="switch"><input type="checkbox" name="icons"><span>Icons</span></label>
+      </fieldset>
+    </form>
+    <p class="wrap fine keys"><kbd>Alt</kbd> + <kbd>M</kbd> hides and shows it, in your games and on this page. In the app you can also pick the monitor, font and exact pixel offset.</p>
+  </section>
+
+  <section id="fps" class="wrap">
+    <div class="intro">
+      <h2>It counts frames without touching your game</h2>
+      <p>Each line below is one frame this page just drew. The number is how many landed in the last second. The overlay reads your games the same way.</p>
+    </div>
+    <div class="strip">
+      <canvas id="frames" role="img" aria-label="A timeline with one line per frame drawn by this page"></canvas>
+      <p class="count"><b id="pageFps">–</b> frames in the last second</p>
+    </div>
+    <ol class="how">
+      <li><h3>Your game draws a frame</h3><p>It runs exactly as it always does. Nothing is injected into it.</p></li>
+      <li><h3>Windows makes a note</h3><p>Its built-in event tracing records each frame that a game sends to the screen.</p></li>
+      <li><h3>PC Stats Monitor counts</h3><p>One second of those notes, for the game in front, is your FPS.</p></li>
+    </ol>
+    <p class="works">Works with DirectX 9, 10, 11 and 12, Vulkan and OpenGL, in borderless and exclusive fullscreen.</p>
+  </section>
+
+  <section class="wrap reads">
+    <div class="intro">
+      <h2>What it reads</h2>
+      <p>You see whatever your hardware reports. If a sensor isn't there, the rest still works.</p>
+    </div>
+    <dl>
+      <div style="--c:var(--cpu)"><dt>CPU</dt><dd>Load, temperature, clock speed, power draw, fan speed</dd></div>
+      <div style="--c:var(--gpu)"><dt>GPU</dt><dd>Load, temperature, power draw, fan speed, VRAM in use</dd></div>
+      <div style="--c:var(--mem)"><dt>Memory</dt><dd>Total, used and free RAM</dd></div>
+      <div style="--c:var(--sto)"><dt>Storage</dt><dd>Temperature, used space, activity and remaining life, for each drive</dd></div>
+    </dl>
+    <figure>
+      <img src="dashboard.png" width="700" height="489" loading="lazy" alt="The PC Stats Monitor window on Windows, showing an idle PC: CPU at 7%, GPU at 3%, memory at 48% and storage at 71%">
+      <figcaption>The real app on an idle PC.</figcaption>
+    </figure>
+  </section>
+
+  <section id="install" class="wrap install">
+    <div>
+      <h2>Install it</h2>
+      <p>Run the installer and approve one administrator prompt. After that it opens without asking, waits in the system tray and keeps itself up to date.</p>
+      <a class="download" data-download href="https://github.com/RevvLabs/PCStatsMonitor/releases/latest">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M6.5 10 12 15.5 17.5 10M4 20.5h16"/></svg>
+        Download for Windows
+      </a>
+      <p class="fine"><span data-release>Latest release</span>. <a href="https://github.com/RevvLabs/PCStatsMonitor/releases">All releases</a></p>
+    </div>
+    <div class="faq">
+      <details>
+        <summary>Why does it need administrator rights?</summary>
+        <p>Windows only lets elevated programs read low-level sensors and trace frames. The installer sets up a scheduled task, so you approve this once instead of at every launch.</p>
+      </details>
+      <details>
+        <summary>What is PawnIO?</summary>
+        <p>A signed driver that reads CPU temperature, clock and power. The installer includes it. It replaces WinRing0, the older driver whose certificate Microsoft revoked. <a href="https://pawnio.eu/">Read about PawnIO</a></p>
+      </details>
+      <details>
+        <summary>Can it start with Windows?</summary>
+        <p>Yes. Turn on “Start with Windows” in Settings. It is off by default.</p>
+      </details>
+      <details>
+        <summary>Can I read or change the code?</summary>
+        <p>Yes. It is MIT licensed and written in C# with Avalonia. <a href="https://github.com/RevvLabs/PCStatsMonitor#build-from-source">Build it from source</a></p>
+      </details>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap">
+  <p>Built on <a href="https://github.com/LibreHardwareMonitor/LibreHardwareMonitor">LibreHardwareMonitor</a>, <a href="https://pawnio.eu/">PawnIO</a> and <a href="https://avaloniaui.net/">Avalonia</a>. FPS technique from Intel’s <a href="https://github.com/GameTechDev/PresentMon">PresentMon</a>.</p>
+  <p><a href="https://github.com/RevvLabs/PCStatsMonitor">Source</a> <a href="https://github.com/RevvLabs/PCStatsMonitor/issues">Report a problem</a> <a href="https://github.com/RevvLabs/PCStatsMonitor/blob/main/LICENSE">MIT license</a></p>
+</footer>
+</body>
+</html>
