@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 330" width="1200" height="330" role="img" aria-label="How FPS is measured: the game presents frames, Windows traces each one, PC Stats Monitor counts them over one second and shows the number" font-family="Inter, 'Segoe UI', -apple-system, 'Helvetica Neue', Arial, sans-serif">
+<style>text{font-variant-numeric:tabular-nums}.s{opacity:0}.s2{opacity:1}@keyframes hold{0%,100%{opacity:1}}@keyframes slot{0%{opacity:1}20.00%,100%{opacity:0}}@keyframes pulse{50%{opacity:.35}}@media (prefers-reduced-motion:no-preference){.s{animation:slot 15s step-end infinite}.s0{animation:hold 1.4s step-end,slot 15s 1.4s step-end infinite}.s2{opacity:0}.s1{animation-delay:4.40s}.s2{animation-delay:7.40s}.s3{animation-delay:10.40s}.s4{animation-delay:13.40s}.pulse{animation:pulse 2.4s ease-in-out infinite}}@keyframes fly{0%{transform:translateX(0);opacity:0}4%{opacity:1}96%{opacity:1}100%{transform:translateX(760px);opacity:0}}.fr{animation:fly 4s linear infinite}@media (prefers-reduced-motion:reduce){.fr{animation:none}}.a1{stroke-dasharray:238.8;stroke-dashoffset:0.0}.h2{transform:rotate(360.0deg)}@keyframes a1i{from{stroke-dashoffset:238.8}to{stroke-dashoffset:0.0}}@keyframes h2i{from{transform:rotate(0deg)}to{transform:rotate(360.0deg)}}@keyframes a1{0.0%{stroke-dashoffset:0.0}20.0%{stroke-dashoffset:0.0}25.0%{stroke-dashoffset:0.0}40.0%{stroke-dashoffset:0.0}45.0%{stroke-dashoffset:0.0}60.0%{stroke-dashoffset:0.0}65.0%{stroke-dashoffset:0.0}80.0%{stroke-dashoffset:0.0}85.0%{stroke-dashoffset:0.0}95%{stroke-dashoffset:0.0}100%{stroke-dashoffset:0.0}}@keyframes h2{0.0%{transform:rotate(360.0deg)}20.0%{transform:rotate(360.0deg)}25.0%{transform:rotate(360.0deg)}40.0%{transform:rotate(360.0deg)}45.0%{transform:rotate(360.0deg)}60.0%{transform:rotate(360.0deg)}65.0%{transform:rotate(360.0deg)}80.0%{transform:rotate(360.0deg)}85.0%{transform:rotate(360.0deg)}95%{transform:rotate(360.0deg)}100%{transform:rotate(360.0deg)}}@media (prefers-reduced-motion:no-preference){.a1{animation:a1i 1.4s 0.0s cubic-bezier(.2,.8,.2,1) both,a1 15s 1.40s cubic-bezier(.3,.7,.2,1) infinite}.h2{animation:h2i 1.4s 0.0s cubic-bezier(.2,.8,.2,1) both,h2 15s 1.40s cubic-bezier(.3,.7,.2,1) infinite}}</style>
+<defs></defs>
+<rect x="1" y="1" width="1198" height="328" rx="16" fill="#0F0F10" stroke="#2A2C31" stroke-width="2"/>
+<path d="M120 122H1080" stroke="#2A2C31" stroke-width="3"/>
+<g transform="translate(0 0)"><rect class="fr" style="animation-delay:0.00s" x="196" y="109" width="5" height="26" rx="2.5" fill="#D55181"/></g>
+<g transform="translate(0 0)"><rect class="fr" style="animation-delay:-0.25s" x="196" y="109" width="5" height="26" rx="2.5" fill="#D55181"/></g>
+<g transform="translate(0 0)"><rect class="fr" style="animation-delay:-0.50s" x="196" y="109" width="5" height="26" rx="2.5" fill="#D55181"/></g>
+<g transform="translate(0 0)"><rect class="fr" style="animation-delay:-0.75s" x="196" y="109" width="5" height="26" rx="2.5" fill="#D55181"/></g>
+<g transform="translate(0 0)"><rect class="fr" style="animation-delay:-1.00s" x="196" y="109" width="5" height="26" rx="2.5" fill="#D55181"/></g>
+<g transform="translate(0 0)"><rect class="fr" style="animation-delay:-1.25s" x="196" y="109" width="5" height="26" rx="2.5" fill="#D55181"/></g>
+<g transform="translate(0 0)"><rect class="fr" style="animation-delay:-1.50s" x="196" y="109" width="5" height="26" rx="2.5" fill="#D55181"/></g>
+<g transform="translate(0 0)"><rect class="fr" style="animation-delay:-1.75s" x="196" y="109" width="5" height="26" rx="2.5" fill="#D55181"/></g>
+<g transform="translate(0 0)"><rect class="fr" style="animation-delay:-2.00s" x="196" y="109" width="5" height="26" rx="2.5" fill="#D55181"/></g>
+<g transform="translate(0 0)"><rect class="fr" style="animation-delay:-2.25s" x="196" y="109" width="5" height="26" rx="2.5" fill="#D55181"/></g>
+<g transform="translate(0 0)"><rect class="fr" style="animation-delay:-2.50s" x="196" y="109" width="5" height="26" rx="2.5" fill="#D55181"/></g>
+<g transform="translate(0 0)"><rect class="fr" style="animation-delay:-2.75s" x="196" y="109" width="5" height="26" rx="2.5" fill="#D55181"/></g>
+<g transform="translate(0 0)"><rect class="fr" style="animation-delay:-3.00s" x="196" y="109" width="5" height="26" rx="2.5" fill="#D55181"/></g>
+<g transform="translate(0 0)"><rect class="fr" style="animation-delay:-3.25s" x="196" y="109" width="5" height="26" rx="2.5" fill="#D55181"/></g>
+<g transform="translate(0 0)"><rect class="fr" style="animation-delay:-3.50s" x="196" y="109" width="5" height="26" rx="2.5" fill="#D55181"/></g>
+<g transform="translate(0 0)"><rect class="fr" style="animation-delay:-3.75s" x="196" y="109" width="5" height="26" rx="2.5" fill="#D55181"/></g>
+<rect x="60" y="64" width="156" height="116" rx="14" fill="#17181A" stroke="#2A2C31" stroke-width="2"/><path d="M78 158L112 114L136 140L160 102L198 158Z" fill="#38516E"/><circle cx="184" cy="90" r="9" fill="#F2C892"/>
+<rect x="412" y="64" width="156" height="116" rx="14" fill="#17181A" stroke="#2A2C31" stroke-width="2"/>
+<rect x="458" y="90" width="29" height="29" rx="3" fill="#3987E5"/>
+<rect x="492" y="90" width="29" height="29" rx="3" fill="#3987E5"/>
+<rect x="458" y="124" width="29" height="29" rx="3" fill="#3987E5"/>
+<rect x="492" y="124" width="29" height="29" rx="3" fill="#3987E5"/>
+<rect x="764" y="64" width="156" height="116" rx="14" fill="#17181A" stroke="#2A2C31" stroke-width="2"/>
+<g transform="translate(842 122)" fill="none"><circle r="38" stroke="#199E70" stroke-opacity=".12" stroke-width="8"/><g transform="rotate(-90)" stroke="#199E70" stroke-linecap="round"><circle class="a1" r="38" stroke-opacity=".2" stroke-width="14.0"/><circle class="a1" r="38" stroke-width="8"/></g><g class="h2"><circle cy="-38" r="2.7" fill="#ECEDEF"/></g></g>
+<text x="842" y="130" font-size="23" fill="#ECEDEF" font-weight="600" text-anchor="middle">1 s</text>
+<rect x="1000" y="91" width="152" height="62" rx="31" fill="#0D0D0F" stroke="#4A4D54" stroke-width="2"/>
+<text x="1026" y="129" font-size="17" fill="#FFF" font-weight="500" text-anchor="start" letter-spacing="1">FPS</text>
+<text x="1078" y="130" font-size="23" fill="#FFF" font-weight="600" text-anchor="start" class="s s0">60</text>
+<text x="1078" y="130" font-size="23" fill="#FFF" font-weight="600" text-anchor="start" class="s s1">118</text>
+<text x="1078" y="130" font-size="23" fill="#FFF" font-weight="600" text-anchor="start" class="s s2">144</text>
+<text x="1078" y="130" font-size="23" fill="#FFF" font-weight="600" text-anchor="start" class="s s3">141</text>
+<text x="1078" y="130" font-size="23" fill="#FFF" font-weight="600" text-anchor="start" class="s s4">97</text>
+<text x="138" y="226" font-size="22" fill="#ECEDEF" font-weight="600" text-anchor="middle">Your game</text>
+<text x="138" y="256" font-size="18" fill="#A3A7AE" font-weight="400" text-anchor="middle">presents a frame,</text>
+<text x="138" y="280" font-size="18" fill="#A3A7AE" font-weight="400" text-anchor="middle">untouched</text>
+<text x="490" y="226" font-size="22" fill="#ECEDEF" font-weight="600" text-anchor="middle">Windows</text>
+<text x="490" y="256" font-size="18" fill="#A3A7AE" font-weight="400" text-anchor="middle">logs the present</text>
+<text x="490" y="280" font-size="18" fill="#A3A7AE" font-weight="400" text-anchor="middle">as an ETW event</text>
+<text x="842" y="226" font-size="22" fill="#ECEDEF" font-weight="600" text-anchor="middle">PC Stats Monitor</text>
+<text x="842" y="256" font-size="18" fill="#A3A7AE" font-weight="400" text-anchor="middle">counts one second</text>
+<text x="842" y="280" font-size="18" fill="#A3A7AE" font-weight="400" text-anchor="middle">of those events</text>
+<text x="1076" y="226" font-size="22" fill="#ECEDEF" font-weight="600" text-anchor="middle">The overlay</text>
+<text x="1076" y="256" font-size="18" fill="#A3A7AE" font-weight="400" text-anchor="middle">shows</text>
+<text x="1076" y="280" font-size="18" fill="#A3A7AE" font-weight="400" text-anchor="middle">the result</text>
+</svg>

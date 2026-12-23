@@ -1,0 +1,149 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" width="1200" height="800" role="img" aria-label="The dashboard: live gauges for CPU, GPU, memory and storage as a game starts up" font-family="Inter, 'Segoe UI', -apple-system, 'Helvetica Neue', Arial, sans-serif">
+<style>text{font-variant-numeric:tabular-nums}.s{opacity:0}.s2{opacity:1}@keyframes hold{0%,100%{opacity:1}}@keyframes slot{0%{opacity:1}20.00%,100%{opacity:0}}@keyframes pulse{50%{opacity:.35}}@media (prefers-reduced-motion:no-preference){.s{animation:slot 15s step-end infinite}.s0{animation:hold 1.4s step-end,slot 15s 1.4s step-end infinite}.s2{opacity:0}.s1{animation-delay:4.40s}.s2{animation-delay:7.40s}.s3{animation-delay:10.40s}.s4{animation-delay:13.40s}.pulse{animation:pulse 2.4s ease-in-out infinite}}.a1{stroke-dasharray:515.2;stroke-dashoffset:237.0}.h2{transform:rotate(194.4deg)}@keyframes a1i{from{stroke-dashoffset:515.2}to{stroke-dashoffset:479.2}}@keyframes h2i{from{transform:rotate(0deg)}to{transform:rotate(25.2deg)}}@keyframes a1{0.0%{stroke-dashoffset:479.2}20.0%{stroke-dashoffset:479.2}25.0%{stroke-dashoffset:319.4}40.0%{stroke-dashoffset:319.4}45.0%{stroke-dashoffset:237.0}60.0%{stroke-dashoffset:237.0}65.0%{stroke-dashoffset:273.1}80.0%{stroke-dashoffset:273.1}85.0%{stroke-dashoffset:432.8}95%{stroke-dashoffset:432.8}100%{stroke-dashoffset:479.2}}@keyframes h2{0.0%{transform:rotate(25.2deg)}20.0%{transform:rotate(25.2deg)}25.0%{transform:rotate(136.8deg)}40.0%{transform:rotate(136.8deg)}45.0%{transform:rotate(194.4deg)}60.0%{transform:rotate(194.4deg)}65.0%{transform:rotate(169.2deg)}80.0%{transform:rotate(169.2deg)}85.0%{transform:rotate(57.6deg)}95%{transform:rotate(57.6deg)}100%{transform:rotate(25.2deg)}}@media (prefers-reduced-motion:no-preference){.a1{animation:a1i 1.4s 0.0s cubic-bezier(.2,.8,.2,1) both,a1 15s 1.40s cubic-bezier(.3,.7,.2,1) infinite}.h2{animation:h2i 1.4s 0.0s cubic-bezier(.2,.8,.2,1) both,h2 15s 1.40s cubic-bezier(.3,.7,.2,1) infinite}}.a3{stroke-dasharray:515.2;stroke-dashoffset:41.2}.h4{transform:rotate(331.2deg)}@keyframes a3i{from{stroke-dashoffset:515.2}to{stroke-dashoffset:499.8}}@keyframes h4i{from{transform:rotate(0deg)}to{transform:rotate(10.8deg)}}@keyframes a3{0.0%{stroke-dashoffset:499.8}20.0%{stroke-dashoffset:499.8}25.0%{stroke-dashoffset:149.4}40.0%{stroke-dashoffset:149.4}45.0%{stroke-dashoffset:41.2}60.0%{stroke-dashoffset:41.2}65.0%{stroke-dashoffset:61.8}80.0%{stroke-dashoffset:61.8}85.0%{stroke-dashoffset:391.6}95%{stroke-dashoffset:391.6}100%{stroke-dashoffset:499.8}}@keyframes h4{0.0%{transform:rotate(10.8deg)}20.0%{transform:rotate(10.8deg)}25.0%{transform:rotate(255.6deg)}40.0%{transform:rotate(255.6deg)}45.0%{transform:rotate(331.2deg)}60.0%{transform:rotate(331.2deg)}65.0%{transform:rotate(316.8deg)}80.0%{transform:rotate(316.8deg)}85.0%{transform:rotate(86.4deg)}95%{transform:rotate(86.4deg)}100%{transform:rotate(10.8deg)}}@media (prefers-reduced-motion:no-preference){.a3{animation:a3i 1.4s 0.1s cubic-bezier(.2,.8,.2,1) both,a3 15s 1.50s cubic-bezier(.3,.7,.2,1) infinite}.h4{animation:h4i 1.4s 0.1s cubic-bezier(.2,.8,.2,1) both,h4 15s 1.50s cubic-bezier(.3,.7,.2,1) infinite}}.a5{stroke-dasharray:515.2;stroke-dashoffset:190.6}.h6{transform:rotate(226.8deg)}@keyframes a5i{from{stroke-dashoffset:515.2}to{stroke-dashoffset:267.9}}@keyframes h6i{from{transform:rotate(0deg)}to{transform:rotate(172.8deg)}}@keyframes a5{0.0%{stroke-dashoffset:267.9}20.0%{stroke-dashoffset:267.9}25.0%{stroke-dashoffset:221.5}40.0%{stroke-dashoffset:221.5}45.0%{stroke-dashoffset:190.6}60.0%{stroke-dashoffset:190.6}65.0%{stroke-dashoffset:190.6}80.0%{stroke-dashoffset:190.6}85.0%{stroke-dashoffset:231.8}95%{stroke-dashoffset:231.8}100%{stroke-dashoffset:267.9}}@keyframes h6{0.0%{transform:rotate(172.8deg)}20.0%{transform:rotate(172.8deg)}25.0%{transform:rotate(205.2deg)}40.0%{transform:rotate(205.2deg)}45.0%{transform:rotate(226.8deg)}60.0%{transform:rotate(226.8deg)}65.0%{transform:rotate(226.8deg)}80.0%{transform:rotate(226.8deg)}85.0%{transform:rotate(198.0deg)}95%{transform:rotate(198.0deg)}100%{transform:rotate(172.8deg)}}@media (prefers-reduced-motion:no-preference){.a5{animation:a5i 1.4s 0.2s cubic-bezier(.2,.8,.2,1) both,a5 15s 1.60s cubic-bezier(.3,.7,.2,1) infinite}.h6{animation:h6i 1.4s 0.2s cubic-bezier(.2,.8,.2,1) both,h6 15s 1.60s cubic-bezier(.3,.7,.2,1) infinite}}.a7{stroke-dasharray:515.2;stroke-dashoffset:149.4}.h8{transform:rotate(255.6deg)}@keyframes a7i{from{stroke-dashoffset:515.2}to{stroke-dashoffset:149.4}}@keyframes h8i{from{transform:rotate(0deg)}to{transform:rotate(255.6deg)}}@keyframes a7{0.0%{stroke-dashoffset:149.4}20.0%{stroke-dashoffset:149.4}25.0%{stroke-dashoffset:149.4}40.0%{stroke-dashoffset:149.4}45.0%{stroke-dashoffset:149.4}60.0%{stroke-dashoffset:149.4}65.0%{stroke-dashoffset:149.4}80.0%{stroke-dashoffset:149.4}85.0%{stroke-dashoffset:149.4}95%{stroke-dashoffset:149.4}100%{stroke-dashoffset:149.4}}@keyframes h8{0.0%{transform:rotate(255.6deg)}20.0%{transform:rotate(255.6deg)}25.0%{transform:rotate(255.6deg)}40.0%{transform:rotate(255.6deg)}45.0%{transform:rotate(255.6deg)}60.0%{transform:rotate(255.6deg)}65.0%{transform:rotate(255.6deg)}80.0%{transform:rotate(255.6deg)}85.0%{transform:rotate(255.6deg)}95%{transform:rotate(255.6deg)}100%{transform:rotate(255.6deg)}}@media (prefers-reduced-motion:no-preference){.a7{animation:a7i 1.4s 0.30000000000000004s cubic-bezier(.2,.8,.2,1) both,a7 15s 1.70s cubic-bezier(.3,.7,.2,1) infinite}.h8{animation:h8i 1.4s 0.30000000000000004s cubic-bezier(.2,.8,.2,1) both,h8 15s 1.70s cubic-bezier(.3,.7,.2,1) infinite}}</style>
+<defs></defs>
+<rect x="1" y="1" width="1198" height="798" rx="16" fill="#0F0F10" stroke="#2A2C31" stroke-width="2"/>
+<text x="40" y="62" font-size="23" fill="#ECEDEF" font-weight="700" text-anchor="start" letter-spacing="3">PC STATS<tspan font-weight="300" fill="#8B8F96" dx="12">MONITOR</tspan></text>
+<circle class="pulse" cx="1092" cy="54" r="6" fill="#2FBF71"/>
+<text x="1108" y="61" font-size="17" fill="#8B8F96" font-weight="600" text-anchor="start" letter-spacing="2">LIVE</text>
+<path d="M1 96H1199" stroke="#232428" stroke-width="2"/>
+<rect x="28" y="124" width="562" height="314" rx="22" fill="#17181A" stroke="#232428" stroke-width="2"/>
+<circle cx="62" cy="162" r="7" fill="#3987E5"/>
+<text x="82" y="169" font-size="20" fill="#ECEDEF" font-weight="700" text-anchor="start" letter-spacing="0.5">CPU</text>
+<text x="560" y="168" font-size="15" fill="#8B8F96" font-weight="400" text-anchor="end">Intel Core Ultra 5 225F</text>
+<g transform="translate(154 302)" fill="none"><circle r="82" stroke="#3987E5" stroke-opacity=".12" stroke-width="12"/><g transform="rotate(-90)" stroke="#3987E5" stroke-linecap="round"><circle class="a1" r="82" stroke-opacity=".2" stroke-width="21.0"/><circle class="a1" r="82" stroke-width="12"/></g><g class="h2"><circle cy="-82" r="4.1" fill="#ECEDEF"/></g></g>
+<text x="154" y="309" font-size="38" fill="#ECEDEF" font-weight="600" text-anchor="middle" class="s s0">7%</text>
+<text x="154" y="309" font-size="38" fill="#ECEDEF" font-weight="600" text-anchor="middle" class="s s1">38%</text>
+<text x="154" y="309" font-size="38" fill="#ECEDEF" font-weight="600" text-anchor="middle" class="s s2">54%</text>
+<text x="154" y="309" font-size="38" fill="#ECEDEF" font-weight="600" text-anchor="middle" class="s s3">47%</text>
+<text x="154" y="309" font-size="38" fill="#ECEDEF" font-weight="600" text-anchor="middle" class="s s4">16%</text>
+<text x="154" y="332" font-size="14" fill="#8B8F96" font-weight="600" text-anchor="middle" letter-spacing="1">LOAD</text>
+<text x="274" y="222" font-size="15" fill="#8B8F96" font-weight="500" text-anchor="start" letter-spacing="1">TEMPERATURE</text>
+<text x="560" y="222" font-size="20" fill="#ECEDEF" font-weight="600" text-anchor="end" class="s s0">53°C</text>
+<text x="560" y="222" font-size="20" fill="#ECEDEF" font-weight="600" text-anchor="end" class="s s1">61°C</text>
+<text x="560" y="222" font-size="20" fill="#ECEDEF" font-weight="600" text-anchor="end" class="s s2">68°C</text>
+<text x="560" y="222" font-size="20" fill="#ECEDEF" font-weight="600" text-anchor="end" class="s s3">67°C</text>
+<text x="560" y="222" font-size="20" fill="#ECEDEF" font-weight="600" text-anchor="end" class="s s4">58°C</text>
+<path d="M274 245H560" stroke="#232428" stroke-width="2"/>
+<text x="274" y="278" font-size="15" fill="#8B8F96" font-weight="500" text-anchor="start" letter-spacing="1">CLOCK</text>
+<text x="560" y="278" font-size="20" fill="#ECEDEF" font-weight="600" text-anchor="end" class="s s0">791 MHz</text>
+<text x="560" y="278" font-size="20" fill="#ECEDEF" font-weight="600" text-anchor="end" class="s s1">4.4 GHz</text>
+<text x="560" y="278" font-size="20" fill="#ECEDEF" font-weight="600" text-anchor="end" class="s s2">4.8 GHz</text>
+<text x="560" y="278" font-size="20" fill="#ECEDEF" font-weight="600" text-anchor="end" class="s s3">4.7 GHz</text>
+<text x="560" y="278" font-size="20" fill="#ECEDEF" font-weight="600" text-anchor="end" class="s s4">1.9 GHz</text>
+<path d="M274 301H560" stroke="#232428" stroke-width="2"/>
+<text x="274" y="334" font-size="15" fill="#8B8F96" font-weight="500" text-anchor="start" letter-spacing="1">POWER DRAW</text>
+<text x="560" y="334" font-size="20" fill="#ECEDEF" font-weight="600" text-anchor="end" class="s s0">17 W</text>
+<text x="560" y="334" font-size="20" fill="#ECEDEF" font-weight="600" text-anchor="end" class="s s1">58 W</text>
+<text x="560" y="334" font-size="20" fill="#ECEDEF" font-weight="600" text-anchor="end" class="s s2">74 W</text>
+<text x="560" y="334" font-size="20" fill="#ECEDEF" font-weight="600" text-anchor="end" class="s s3">69 W</text>
+<text x="560" y="334" font-size="20" fill="#ECEDEF" font-weight="600" text-anchor="end" class="s s4">27 W</text>
+<path d="M274 357H560" stroke="#232428" stroke-width="2"/>
+<text x="274" y="390" font-size="15" fill="#8B8F96" font-weight="500" text-anchor="start" letter-spacing="1">FAN SPEED</text>
+<text x="560" y="390" font-size="20" fill="#ECEDEF" font-weight="600" text-anchor="end" class="s s0">1865 RPM</text>
+<text x="560" y="390" font-size="20" fill="#ECEDEF" font-weight="600" text-anchor="end" class="s s1">2010 RPM</text>
+<text x="560" y="390" font-size="20" fill="#ECEDEF" font-weight="600" text-anchor="end" class="s s2">2240 RPM</text>
+<text x="560" y="390" font-size="20" fill="#ECEDEF" font-weight="600" text-anchor="end" class="s s3">2230 RPM</text>
+<text x="560" y="390" font-size="20" fill="#ECEDEF" font-weight="600" text-anchor="end" class="s s4">1980 RPM</text>
+<rect x="610" y="124" width="562" height="314" rx="22" fill="#17181A" stroke="#232428" stroke-width="2"/>
+<circle cx="644" cy="162" r="7" fill="#D55181"/>
+<text x="664" y="169" font-size="20" fill="#ECEDEF" font-weight="700" text-anchor="start" letter-spacing="0.5">GPU</text>
+<text x="1142" y="168" font-size="15" fill="#8B8F96" font-weight="400" text-anchor="end">NVIDIA GeForce RTX 5060</text>
+<g transform="translate(736 302)" fill="none"><circle r="82" stroke="#D55181" stroke-opacity=".12" stroke-width="12"/><g transform="rotate(-90)" stroke="#D55181" stroke-linecap="round"><circle class="a3" r="82" stroke-opacity=".2" stroke-width="21.0"/><circle class="a3" r="82" stroke-width="12"/></g><g class="h4"><circle cy="-82" r="4.1" fill="#ECEDEF"/></g></g>
+<text x="736" y="309" font-size="38" fill="#ECEDEF" font-weight="600" text-anchor="middle" class="s s0">3%</text>
+<text x="736" y="309" font-size="38" fill="#ECEDEF" font-weight="600" text-anchor="middle" class="s s1">71%</text>
+<text x="736" y="309" font-size="38" fill="#ECEDEF" font-weight="600" text-anchor="middle" class="s s2">92%</text>
+<text x="736" y="309" font-size="38" fill="#ECEDEF" font-weight="600" text-anchor="middle" class="s s3">88%</text>
+<text x="736" y="309" font-size="38" fill="#ECEDEF" font-weight="600" text-anchor="middle" class="s s4">24%</text>
+<text x="736" y="332" font-size="14" fill="#8B8F96" font-weight="600" text-anchor="middle" letter-spacing="1">LOAD</text>
+<text x="856" y="222" font-size="15" fill="#8B8F96" font-weight="500" text-anchor="start" letter-spacing="1">TEMPERATURE</text>
+<text x="1142" y="222" font-size="20" fill="#ECEDEF" font-weight="600" text-anchor="end" class="s s0">46°C</text>
+<text x="1142" y="222" font-size="20" fill="#ECEDEF" font-weight="600" text-anchor="end" class="s s1">57°C</text>
+<text x="1142" y="222" font-size="20" fill="#ECEDEF" font-weight="600" text-anchor="end" class="s s2">66°C</text>
+<text x="1142" y="222" font-size="20" fill="#ECEDEF" font-weight="600" text-anchor="end" class="s s3">67°C</text>
+<text x="1142" y="222" font-size="20" fill="#ECEDEF" font-weight="600" text-anchor="end" class="s s4">54°C</text>
+<path d="M856 245H1142" stroke="#232428" stroke-width="2"/>
+<text x="856" y="278" font-size="15" fill="#8B8F96" font-weight="500" text-anchor="start" letter-spacing="1">POWER DRAW</text>
+<text x="1142" y="278" font-size="20" fill="#ECEDEF" font-weight="600" text-anchor="end" class="s s0">12 W</text>
+<text x="1142" y="278" font-size="20" fill="#ECEDEF" font-weight="600" text-anchor="end" class="s s1">104 W</text>
+<text x="1142" y="278" font-size="20" fill="#ECEDEF" font-weight="600" text-anchor="end" class="s s2">141 W</text>
+<text x="1142" y="278" font-size="20" fill="#ECEDEF" font-weight="600" text-anchor="end" class="s s3">136 W</text>
+<text x="1142" y="278" font-size="20" fill="#ECEDEF" font-weight="600" text-anchor="end" class="s s4">38 W</text>
+<path d="M856 301H1142" stroke="#232428" stroke-width="2"/>
+<text x="856" y="334" font-size="15" fill="#8B8F96" font-weight="500" text-anchor="start" letter-spacing="1">FAN SPEED</text>
+<text x="1142" y="334" font-size="20" fill="#ECEDEF" font-weight="600" text-anchor="end" class="s s0">0 RPM</text>
+<text x="1142" y="334" font-size="20" fill="#ECEDEF" font-weight="600" text-anchor="end" class="s s1">1240 RPM</text>
+<text x="1142" y="334" font-size="20" fill="#ECEDEF" font-weight="600" text-anchor="end" class="s s2">1610 RPM</text>
+<text x="1142" y="334" font-size="20" fill="#ECEDEF" font-weight="600" text-anchor="end" class="s s3">1630 RPM</text>
+<text x="1142" y="334" font-size="20" fill="#ECEDEF" font-weight="600" text-anchor="end" class="s s4">1190 RPM</text>
+<path d="M856 357H1142" stroke="#232428" stroke-width="2"/>
+<text x="856" y="390" font-size="15" fill="#8B8F96" font-weight="500" text-anchor="start" letter-spacing="1">VRAM USED</text>
+<text x="1142" y="390" font-size="20" fill="#ECEDEF" font-weight="600" text-anchor="end" class="s s0">1.4 GB</text>
+<text x="1142" y="390" font-size="20" fill="#ECEDEF" font-weight="600" text-anchor="end" class="s s1">4.9 GB</text>
+<text x="1142" y="390" font-size="20" fill="#ECEDEF" font-weight="600" text-anchor="end" class="s s2">6.2 GB</text>
+<text x="1142" y="390" font-size="20" fill="#ECEDEF" font-weight="600" text-anchor="end" class="s s3">6.2 GB</text>
+<text x="1142" y="390" font-size="20" fill="#ECEDEF" font-weight="600" text-anchor="end" class="s s4">5.8 GB</text>
+<rect x="28" y="458" width="562" height="314" rx="22" fill="#17181A" stroke="#232428" stroke-width="2"/>
+<circle cx="62" cy="496" r="7" fill="#199E70"/>
+<text x="82" y="503" font-size="20" fill="#ECEDEF" font-weight="700" text-anchor="start" letter-spacing="0.5">MEMORY</text>
+<text x="560" y="502" font-size="15" fill="#8B8F96" font-weight="400" text-anchor="end">System Memory</text>
+<g transform="translate(154 636)" fill="none"><circle r="82" stroke="#199E70" stroke-opacity=".12" stroke-width="12"/><g transform="rotate(-90)" stroke="#199E70" stroke-linecap="round"><circle class="a5" r="82" stroke-opacity=".2" stroke-width="21.0"/><circle class="a5" r="82" stroke-width="12"/></g><g class="h6"><circle cy="-82" r="4.1" fill="#ECEDEF"/></g></g>
+<text x="154" y="643" font-size="38" fill="#ECEDEF" font-weight="600" text-anchor="middle" class="s s0">48%</text>
+<text x="154" y="643" font-size="38" fill="#ECEDEF" font-weight="600" text-anchor="middle" class="s s1">57%</text>
+<text x="154" y="643" font-size="38" fill="#ECEDEF" font-weight="600" text-anchor="middle" class="s s2">63%</text>
+<text x="154" y="643" font-size="38" fill="#ECEDEF" font-weight="600" text-anchor="middle" class="s s3">63%</text>
+<text x="154" y="643" font-size="38" fill="#ECEDEF" font-weight="600" text-anchor="middle" class="s s4">55%</text>
+<text x="154" y="666" font-size="14" fill="#8B8F96" font-weight="600" text-anchor="middle" letter-spacing="1">USED</text>
+<text x="274" y="556" font-size="15" fill="#8B8F96" font-weight="500" text-anchor="start" letter-spacing="1">TOTAL RAM</text>
+<text x="560" y="556" font-size="20" fill="#ECEDEF" font-weight="600" text-anchor="end">15.7 GB</text>
+<path d="M274 579H560" stroke="#232428" stroke-width="2"/>
+<text x="274" y="612" font-size="15" fill="#8B8F96" font-weight="500" text-anchor="start" letter-spacing="1">USED RAM</text>
+<text x="560" y="612" font-size="20" fill="#ECEDEF" font-weight="600" text-anchor="end" class="s s0">7.5 GB</text>
+<text x="560" y="612" font-size="20" fill="#ECEDEF" font-weight="600" text-anchor="end" class="s s1">8.9 GB</text>
+<text x="560" y="612" font-size="20" fill="#ECEDEF" font-weight="600" text-anchor="end" class="s s2">9.9 GB</text>
+<text x="560" y="612" font-size="20" fill="#ECEDEF" font-weight="600" text-anchor="end" class="s s3">9.9 GB</text>
+<text x="560" y="612" font-size="20" fill="#ECEDEF" font-weight="600" text-anchor="end" class="s s4">8.6 GB</text>
+<path d="M274 635H560" stroke="#232428" stroke-width="2"/>
+<text x="274" y="668" font-size="15" fill="#8B8F96" font-weight="500" text-anchor="start" letter-spacing="1">FREE RAM</text>
+<text x="560" y="668" font-size="20" fill="#ECEDEF" font-weight="600" text-anchor="end" class="s s0">8.2 GB</text>
+<text x="560" y="668" font-size="20" fill="#ECEDEF" font-weight="600" text-anchor="end" class="s s1">6.8 GB</text>
+<text x="560" y="668" font-size="20" fill="#ECEDEF" font-weight="600" text-anchor="end" class="s s2">5.8 GB</text>
+<text x="560" y="668" font-size="20" fill="#ECEDEF" font-weight="600" text-anchor="end" class="s s3">5.8 GB</text>
+<text x="560" y="668" font-size="20" fill="#ECEDEF" font-weight="600" text-anchor="end" class="s s4">7.1 GB</text>
+<path d="M274 691H560" stroke="#232428" stroke-width="2"/>
+<text x="274" y="724" font-size="15" fill="#8B8F96" font-weight="500" text-anchor="start" letter-spacing="1">USAGE</text>
+<text x="560" y="724" font-size="20" fill="#ECEDEF" font-weight="600" text-anchor="end" class="s s0">48%</text>
+<text x="560" y="724" font-size="20" fill="#ECEDEF" font-weight="600" text-anchor="end" class="s s1">57%</text>
+<text x="560" y="724" font-size="20" fill="#ECEDEF" font-weight="600" text-anchor="end" class="s s2">63%</text>
+<text x="560" y="724" font-size="20" fill="#ECEDEF" font-weight="600" text-anchor="end" class="s s3">63%</text>
+<text x="560" y="724" font-size="20" fill="#ECEDEF" font-weight="600" text-anchor="end" class="s s4">55%</text>
+<rect x="610" y="458" width="562" height="314" rx="22" fill="#17181A" stroke="#232428" stroke-width="2"/>
+<circle cx="644" cy="496" r="7" fill="#C98500"/>
+<text x="664" y="503" font-size="20" fill="#ECEDEF" font-weight="700" text-anchor="start" letter-spacing="0.5">STORAGE</text>
+<text x="1142" y="502" font-size="15" fill="#8B8F96" font-weight="400" text-anchor="end">System Drive</text>
+<g transform="translate(736 636)" fill="none"><circle r="82" stroke="#C98500" stroke-opacity=".12" stroke-width="12"/><g transform="rotate(-90)" stroke="#C98500" stroke-linecap="round"><circle class="a7" r="82" stroke-opacity=".2" stroke-width="21.0"/><circle class="a7" r="82" stroke-width="12"/></g><g class="h8"><circle cy="-82" r="4.1" fill="#ECEDEF"/></g></g>
+<text x="736" y="643" font-size="38" fill="#ECEDEF" font-weight="600" text-anchor="middle" class="s s0">71%</text>
+<text x="736" y="643" font-size="38" fill="#ECEDEF" font-weight="600" text-anchor="middle" class="s s1">71%</text>
+<text x="736" y="643" font-size="38" fill="#ECEDEF" font-weight="600" text-anchor="middle" class="s s2">71%</text>
+<text x="736" y="643" font-size="38" fill="#ECEDEF" font-weight="600" text-anchor="middle" class="s s3">71%</text>
+<text x="736" y="643" font-size="38" fill="#ECEDEF" font-weight="600" text-anchor="middle" class="s s4">71%</text>
+<text x="736" y="666" font-size="14" fill="#8B8F96" font-weight="600" text-anchor="middle" letter-spacing="1">USED</text>
+<text x="856" y="556" font-size="15" fill="#8B8F96" font-weight="500" text-anchor="start" letter-spacing="1">TEMPERATURE</text>
+<text x="1142" y="556" font-size="20" fill="#ECEDEF" font-weight="600" text-anchor="end" class="s s0">38°C</text>
+<text x="1142" y="556" font-size="20" fill="#ECEDEF" font-weight="600" text-anchor="end" class="s s1">41°C</text>
+<text x="1142" y="556" font-size="20" fill="#ECEDEF" font-weight="600" text-anchor="end" class="s s2">42°C</text>
+<text x="1142" y="556" font-size="20" fill="#ECEDEF" font-weight="600" text-anchor="end" class="s s3">41°C</text>
+<text x="1142" y="556" font-size="20" fill="#ECEDEF" font-weight="600" text-anchor="end" class="s s4">40°C</text>
+<path d="M856 579H1142" stroke="#232428" stroke-width="2"/>
+<text x="856" y="612" font-size="15" fill="#8B8F96" font-weight="500" text-anchor="start" letter-spacing="1">USED SPACE</text>
+<text x="1142" y="612" font-size="20" fill="#ECEDEF" font-weight="600" text-anchor="end">332 / 465 GB</text>
+<path d="M856 635H1142" stroke="#232428" stroke-width="2"/>
+<text x="856" y="668" font-size="15" fill="#8B8F96" font-weight="500" text-anchor="start" letter-spacing="1">ACTIVITY</text>
+<text x="1142" y="668" font-size="20" fill="#ECEDEF" font-weight="600" text-anchor="end" class="s s0">0%</text>
+<text x="1142" y="668" font-size="20" fill="#ECEDEF" font-weight="600" text-anchor="end" class="s s1">64%</text>
+<text x="1142" y="668" font-size="20" fill="#ECEDEF" font-weight="600" text-anchor="end" class="s s2">12%</text>
+<text x="1142" y="668" font-size="20" fill="#ECEDEF" font-weight="600" text-anchor="end" class="s s3">6%</text>
+<text x="1142" y="668" font-size="20" fill="#ECEDEF" font-weight="600" text-anchor="end" class="s s4">2%</text>
+<path d="M856 691H1142" stroke="#232428" stroke-width="2"/>
+<text x="856" y="724" font-size="15" fill="#8B8F96" font-weight="500" text-anchor="start" letter-spacing="1">DRIVE LIFE</text>
+<text x="1142" y="724" font-size="20" fill="#ECEDEF" font-weight="600" text-anchor="end">99%</text>
+</svg>

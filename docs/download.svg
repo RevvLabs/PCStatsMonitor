@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 60" width="300" height="60" role="img" aria-label="Download for Windows" font-family="Inter, 'Segoe UI', -apple-system, 'Helvetica Neue', Arial, sans-serif">
+<style>text{font-variant-numeric:tabular-nums}.s{opacity:0}.s2{opacity:1}@keyframes hold{0%,100%{opacity:1}}@keyframes slot{0%{opacity:1}20.00%,100%{opacity:0}}@keyframes pulse{50%{opacity:.35}}@media (prefers-reduced-motion:no-preference){.s{animation:slot 15s step-end infinite}.s0{animation:hold 1.4s step-end,slot 15s 1.4s step-end infinite}.s2{opacity:0}.s1{animation-delay:4.40s}.s2{animation-delay:7.40s}.s3{animation-delay:10.40s}.s4{animation-delay:13.40s}.pulse{animation:pulse 2.4s ease-in-out infinite}}</style>
+<defs></defs>
+<rect width="300" height="60" rx="14" fill="#ECEDEF"/><path d="M38 18V36M30 29L38 37L46 29M28 43H48" fill="none" stroke="#0F0F10" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="166" y="37" font-size="20" fill="#0F0F10" font-weight="700" text-anchor="middle">Download for Windows</text>
+</svg>

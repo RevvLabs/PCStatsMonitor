@@ -1,57 +1,28 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="300" viewBox="0 0 1280 300" role="img" aria-label="PC Stats Monitor — real-time hardware monitoring for Windows">
-  <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#0B0B0E"/>
-      <stop offset="1" stop-color="#131318"/>
-    </linearGradient>
-    <linearGradient id="arc" x1="0" y1="1" x2="1" y2="0">
-      <stop offset="0" stop-color="#4A9EFF"/>
-      <stop offset="0.45" stop-color="#E4569B"/>
-      <stop offset="1" stop-color="#F5A623"/>
-    </linearGradient>
-  </defs>
-
-  <rect width="1280" height="300" fill="url(#bg)"/>
-  <rect x="0.5" y="0.5" width="1279" height="299" fill="none" stroke="#26262E" stroke-width="1"/>
-
-  <!-- gauge motif -->
-  <g transform="translate(1020,150)">
-    <circle r="104" fill="none" stroke="#1E1E24" stroke-width="14"/>
-    <path d="M 0,-104 A 104,104 0 1 1 -73.6,-73.6" fill="none" stroke="url(#arc)"
-          stroke-width="14" stroke-linecap="round" transform="rotate(135)"/>
-    <circle r="66" fill="#101014" stroke="#26262E" stroke-width="1"/>
-    <text y="-2" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif"
-          font-size="40" font-weight="700" fill="#FFFFFF">60</text>
-    <text y="26" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif"
-          font-size="13" font-weight="600" letter-spacing="3" fill="#7A7A85">FPS</text>
-  </g>
-
-  <!-- metric dots echoing the dashboard cards -->
-  <g font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="600" letter-spacing="2">
-    <circle cx="76" cy="216" r="4.5" fill="#4A9EFF"/>
-    <text x="90" y="221" fill="#8A8A93">CPU</text>
-    <circle cx="156" cy="216" r="4.5" fill="#E4569B"/>
-    <text x="170" y="221" fill="#8A8A93">GPU</text>
-    <circle cx="238" cy="216" r="4.5" fill="#4ADE80"/>
-    <text x="252" y="221" fill="#8A8A93">MEMORY</text>
-    <circle cx="352" cy="216" r="4.5" fill="#F5A623"/>
-    <text x="366" y="221" fill="#8A8A93">STORAGE</text>
-    <circle cx="466" cy="216" r="4.5" fill="#FFFFFF"/>
-    <text x="480" y="221" fill="#8A8A93">FPS OVERLAY</text>
-  </g>
-
-  <!-- wordmark: mirrors the app titlebar treatment -->
-  <g font-family="Segoe UI, Arial, sans-serif">
-    <text x="74" y="128" font-size="46" font-weight="800" letter-spacing="6" fill="#FFFFFF">PC STATS
-      <tspan font-weight="300" fill="#6E6E78" letter-spacing="8"> MONITOR</tspan>
-    </text>
-    <text x="76" y="166" font-size="17" font-weight="400" fill="#9A9AA4">Real-time hardware monitoring for Windows — dashboard, in-game FPS overlay, tray app.</text>
-  </g>
-
-  <!-- live dot -->
-  <g>
-    <circle cx="76" cy="78" r="4" fill="#4ADE80"/>
-    <text x="88" y="83" font-family="Segoe UI, Arial, sans-serif" font-size="12"
-          font-weight="600" letter-spacing="3" fill="#4ADE80">LIVE</text>
-  </g>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 400" width="1280" height="400" role="img" aria-label="PC Stats Monitor: real-time hardware monitoring for Windows" font-family="Inter, 'Segoe UI', -apple-system, 'Helvetica Neue', Arial, sans-serif">
+<style>text{font-variant-numeric:tabular-nums}.s{opacity:0}.s2{opacity:1}@keyframes hold{0%,100%{opacity:1}}@keyframes slot{0%{opacity:1}20.00%,100%{opacity:0}}@keyframes pulse{50%{opacity:.35}}@media (prefers-reduced-motion:no-preference){.s{animation:slot 15s step-end infinite}.s0{animation:hold 1.4s step-end,slot 15s 1.4s step-end infinite}.s2{opacity:0}.s1{animation-delay:4.40s}.s2{animation-delay:7.40s}.s3{animation-delay:10.40s}.s4{animation-delay:13.40s}.pulse{animation:pulse 2.4s ease-in-out infinite}}.a1{stroke-dasharray:1005.3;stroke-dashoffset:462.4}.h2{transform:rotate(194.4deg)}@keyframes a1i{from{stroke-dashoffset:1005.3}to{stroke-dashoffset:934.9}}@keyframes h2i{from{transform:rotate(0deg)}to{transform:rotate(25.2deg)}}@keyframes a1{0.0%{stroke-dashoffset:934.9}20.0%{stroke-dashoffset:934.9}25.0%{stroke-dashoffset:623.3}40.0%{stroke-dashoffset:623.3}45.0%{stroke-dashoffset:462.4}60.0%{stroke-dashoffset:462.4}65.0%{stroke-dashoffset:532.8}80.0%{stroke-dashoffset:532.8}85.0%{stroke-dashoffset:844.5}95%{stroke-dashoffset:844.5}100%{stroke-dashoffset:934.9}}@keyframes h2{0.0%{transform:rotate(25.2deg)}20.0%{transform:rotate(25.2deg)}25.0%{transform:rotate(136.8deg)}40.0%{transform:rotate(136.8deg)}45.0%{transform:rotate(194.4deg)}60.0%{transform:rotate(194.4deg)}65.0%{transform:rotate(169.2deg)}80.0%{transform:rotate(169.2deg)}85.0%{transform:rotate(57.6deg)}95%{transform:rotate(57.6deg)}100%{transform:rotate(25.2deg)}}@media (prefers-reduced-motion:no-preference){.a1{animation:a1i 1.4s 0s cubic-bezier(.2,.8,.2,1) both,a1 15s 1.40s cubic-bezier(.3,.7,.2,1) infinite}.h2{animation:h2i 1.4s 0s cubic-bezier(.2,.8,.2,1) both,h2 15s 1.40s cubic-bezier(.3,.7,.2,1) infinite}}.a3{stroke-dasharray:841.9;stroke-dashoffset:67.4}.h4{transform:rotate(331.2deg)}@keyframes a3i{from{stroke-dashoffset:841.9}to{stroke-dashoffset:816.7}}@keyframes h4i{from{transform:rotate(0deg)}to{transform:rotate(10.8deg)}}@keyframes a3{0.0%{stroke-dashoffset:816.7}20.0%{stroke-dashoffset:816.7}25.0%{stroke-dashoffset:244.2}40.0%{stroke-dashoffset:244.2}45.0%{stroke-dashoffset:67.4}60.0%{stroke-dashoffset:67.4}65.0%{stroke-dashoffset:101.0}80.0%{stroke-dashoffset:101.0}85.0%{stroke-dashoffset:639.9}95%{stroke-dashoffset:639.9}100%{stroke-dashoffset:816.7}}@keyframes h4{0.0%{transform:rotate(10.8deg)}20.0%{transform:rotate(10.8deg)}25.0%{transform:rotate(255.6deg)}40.0%{transform:rotate(255.6deg)}45.0%{transform:rotate(331.2deg)}60.0%{transform:rotate(331.2deg)}65.0%{transform:rotate(316.8deg)}80.0%{transform:rotate(316.8deg)}85.0%{transform:rotate(86.4deg)}95%{transform:rotate(86.4deg)}100%{transform:rotate(10.8deg)}}@media (prefers-reduced-motion:no-preference){.a3{animation:a3i 1.4s 0.1s cubic-bezier(.2,.8,.2,1) both,a3 15s 1.50s cubic-bezier(.3,.7,.2,1) infinite}.h4{animation:h4i 1.4s 0.1s cubic-bezier(.2,.8,.2,1) both,h4 15s 1.50s cubic-bezier(.3,.7,.2,1) infinite}}.a5{stroke-dasharray:678.6;stroke-dashoffset:251.1}.h6{transform:rotate(226.8deg)}@keyframes a5i{from{stroke-dashoffset:678.6}to{stroke-dashoffset:352.9}}@keyframes h6i{from{transform:rotate(0deg)}to{transform:rotate(172.8deg)}}@keyframes a5{0.0%{stroke-dashoffset:352.9}20.0%{stroke-dashoffset:352.9}25.0%{stroke-dashoffset:291.8}40.0%{stroke-dashoffset:291.8}45.0%{stroke-dashoffset:251.1}60.0%{stroke-dashoffset:251.1}65.0%{stroke-dashoffset:251.1}80.0%{stroke-dashoffset:251.1}85.0%{stroke-dashoffset:305.4}95%{stroke-dashoffset:305.4}100%{stroke-dashoffset:352.9}}@keyframes h6{0.0%{transform:rotate(172.8deg)}20.0%{transform:rotate(172.8deg)}25.0%{transform:rotate(205.2deg)}40.0%{transform:rotate(205.2deg)}45.0%{transform:rotate(226.8deg)}60.0%{transform:rotate(226.8deg)}65.0%{transform:rotate(226.8deg)}80.0%{transform:rotate(226.8deg)}85.0%{transform:rotate(198.0deg)}95%{transform:rotate(198.0deg)}100%{transform:rotate(172.8deg)}}@media (prefers-reduced-motion:no-preference){.a5{animation:a5i 1.4s 0.2s cubic-bezier(.2,.8,.2,1) both,a5 15s 1.60s cubic-bezier(.3,.7,.2,1) infinite}.h6{animation:h6i 1.4s 0.2s cubic-bezier(.2,.8,.2,1) both,h6 15s 1.60s cubic-bezier(.3,.7,.2,1) infinite}}.a7{stroke-dasharray:515.2;stroke-dashoffset:149.4}.h8{transform:rotate(255.6deg)}@keyframes a7i{from{stroke-dashoffset:515.2}to{stroke-dashoffset:149.4}}@keyframes h8i{from{transform:rotate(0deg)}to{transform:rotate(255.6deg)}}@keyframes a7{0.0%{stroke-dashoffset:149.4}20.0%{stroke-dashoffset:149.4}25.0%{stroke-dashoffset:149.4}40.0%{stroke-dashoffset:149.4}45.0%{stroke-dashoffset:149.4}60.0%{stroke-dashoffset:149.4}65.0%{stroke-dashoffset:149.4}80.0%{stroke-dashoffset:149.4}85.0%{stroke-dashoffset:149.4}95%{stroke-dashoffset:149.4}100%{stroke-dashoffset:149.4}}@keyframes h8{0.0%{transform:rotate(255.6deg)}20.0%{transform:rotate(255.6deg)}25.0%{transform:rotate(255.6deg)}40.0%{transform:rotate(255.6deg)}45.0%{transform:rotate(255.6deg)}60.0%{transform:rotate(255.6deg)}65.0%{transform:rotate(255.6deg)}80.0%{transform:rotate(255.6deg)}85.0%{transform:rotate(255.6deg)}95%{transform:rotate(255.6deg)}100%{transform:rotate(255.6deg)}}@media (prefers-reduced-motion:no-preference){.a7{animation:a7i 1.4s 0.3s cubic-bezier(.2,.8,.2,1) both,a7 15s 1.70s cubic-bezier(.3,.7,.2,1) infinite}.h8{animation:h8i 1.4s 0.3s cubic-bezier(.2,.8,.2,1) both,h8 15s 1.70s cubic-bezier(.3,.7,.2,1) infinite}}</style>
+<defs><clipPath id="f"><rect width="1280" height="400" rx="20"/></clipPath></defs>
+<g clip-path="url(#f)"><rect width="1280" height="400" fill="#0F0F10"/>
+<g transform="translate(1010 200)" stroke="#34363C" stroke-width="2"><line y1="-186" y2="-212" transform="rotate(0)"/><line y1="-186" y2="-200" transform="rotate(6)"/><line y1="-186" y2="-200" transform="rotate(12)"/><line y1="-186" y2="-200" transform="rotate(18)"/><line y1="-186" y2="-200" transform="rotate(24)"/><line y1="-186" y2="-212" transform="rotate(30)"/><line y1="-186" y2="-200" transform="rotate(36)"/><line y1="-186" y2="-200" transform="rotate(42)"/><line y1="-186" y2="-200" transform="rotate(48)"/><line y1="-186" y2="-200" transform="rotate(54)"/><line y1="-186" y2="-212" transform="rotate(60)"/><line y1="-186" y2="-200" transform="rotate(66)"/><line y1="-186" y2="-200" transform="rotate(72)"/><line y1="-186" y2="-200" transform="rotate(78)"/><line y1="-186" y2="-200" transform="rotate(84)"/><line y1="-186" y2="-212" transform="rotate(90)"/><line y1="-186" y2="-200" transform="rotate(96)"/><line y1="-186" y2="-200" transform="rotate(102)"/><line y1="-186" y2="-200" transform="rotate(108)"/><line y1="-186" y2="-200" transform="rotate(114)"/><line y1="-186" y2="-212" transform="rotate(120)"/><line y1="-186" y2="-200" transform="rotate(126)"/><line y1="-186" y2="-200" transform="rotate(132)"/><line y1="-186" y2="-200" transform="rotate(138)"/><line y1="-186" y2="-200" transform="rotate(144)"/><line y1="-186" y2="-212" transform="rotate(150)"/><line y1="-186" y2="-200" transform="rotate(156)"/><line y1="-186" y2="-200" transform="rotate(162)"/><line y1="-186" y2="-200" transform="rotate(168)"/><line y1="-186" y2="-200" transform="rotate(174)"/><line y1="-186" y2="-212" transform="rotate(180)"/><line y1="-186" y2="-200" transform="rotate(186)"/><line y1="-186" y2="-200" transform="rotate(192)"/><line y1="-186" y2="-200" transform="rotate(198)"/><line y1="-186" y2="-200" transform="rotate(204)"/><line y1="-186" y2="-212" transform="rotate(210)"/><line y1="-186" y2="-200" transform="rotate(216)"/><line y1="-186" y2="-200" transform="rotate(222)"/><line y1="-186" y2="-200" transform="rotate(228)"/><line y1="-186" y2="-200" transform="rotate(234)"/><line y1="-186" y2="-212" transform="rotate(240)"/><line y1="-186" y2="-200" transform="rotate(246)"/><line y1="-186" y2="-200" transform="rotate(252)"/><line y1="-186" y2="-200" transform="rotate(258)"/><line y1="-186" y2="-200" transform="rotate(264)"/><line y1="-186" y2="-212" transform="rotate(270)"/><line y1="-186" y2="-200" transform="rotate(276)"/><line y1="-186" y2="-200" transform="rotate(282)"/><line y1="-186" y2="-200" transform="rotate(288)"/><line y1="-186" y2="-200" transform="rotate(294)"/><line y1="-186" y2="-212" transform="rotate(300)"/><line y1="-186" y2="-200" transform="rotate(306)"/><line y1="-186" y2="-200" transform="rotate(312)"/><line y1="-186" y2="-200" transform="rotate(318)"/><line y1="-186" y2="-200" transform="rotate(324)"/><line y1="-186" y2="-212" transform="rotate(330)"/><line y1="-186" y2="-200" transform="rotate(336)"/><line y1="-186" y2="-200" transform="rotate(342)"/><line y1="-186" y2="-200" transform="rotate(348)"/><line y1="-186" y2="-200" transform="rotate(354)"/></g>
+<g transform="translate(1010 200)" fill="none"><circle r="160" stroke="#3987E5" stroke-opacity=".12" stroke-width="14"/><g transform="rotate(-90)" stroke="#3987E5" stroke-linecap="round"><circle class="a1" r="160" stroke-opacity=".2" stroke-width="24.5"/><circle class="a1" r="160" stroke-width="14"/></g><g class="h2"><circle cy="-160" r="4.8" fill="#ECEDEF"/></g></g>
+<g transform="translate(1010 200)" fill="none"><circle r="134" stroke="#D55181" stroke-opacity=".12" stroke-width="14"/><g transform="rotate(-90)" stroke="#D55181" stroke-linecap="round"><circle class="a3" r="134" stroke-opacity=".2" stroke-width="24.5"/><circle class="a3" r="134" stroke-width="14"/></g><g class="h4"><circle cy="-134" r="4.8" fill="#ECEDEF"/></g></g>
+<g transform="translate(1010 200)" fill="none"><circle r="108" stroke="#199E70" stroke-opacity=".12" stroke-width="14"/><g transform="rotate(-90)" stroke="#199E70" stroke-linecap="round"><circle class="a5" r="108" stroke-opacity=".2" stroke-width="24.5"/><circle class="a5" r="108" stroke-width="14"/></g><g class="h6"><circle cy="-108" r="4.8" fill="#ECEDEF"/></g></g>
+<g transform="translate(1010 200)" fill="none"><circle r="82" stroke="#C98500" stroke-opacity=".12" stroke-width="14"/><g transform="rotate(-90)" stroke="#C98500" stroke-linecap="round"><circle class="a7" r="82" stroke-opacity=".2" stroke-width="24.5"/><circle class="a7" r="82" stroke-width="14"/></g><g class="h8"><circle cy="-82" r="4.8" fill="#ECEDEF"/></g></g>
+<text x="1010" y="210" font-size="50" fill="#ECEDEF" font-weight="700" text-anchor="middle" class="s s0">60</text>
+<text x="1010" y="210" font-size="50" fill="#ECEDEF" font-weight="700" text-anchor="middle" class="s s1">118</text>
+<text x="1010" y="210" font-size="50" fill="#ECEDEF" font-weight="700" text-anchor="middle" class="s s2">144</text>
+<text x="1010" y="210" font-size="50" fill="#ECEDEF" font-weight="700" text-anchor="middle" class="s s3">141</text>
+<text x="1010" y="210" font-size="50" fill="#ECEDEF" font-weight="700" text-anchor="middle" class="s s4">97</text>
+<text x="1010" y="234" font-size="15" fill="#8B8F96" font-weight="600" text-anchor="middle" letter-spacing="3">FPS</text>
+<text x="72" y="168" font-size="58" fill="#ECEDEF" font-weight="800" text-anchor="start" letter-spacing="3">PC STATS<tspan font-weight="300" fill="#A3A7AE" dx="18">MONITOR</tspan></text>
+<text x="74" y="218" font-size="25" fill="#C5C8CD" font-weight="400" text-anchor="start">See what your hardware is doing,</text>
+<text x="74" y="252" font-size="25" fill="#C5C8CD" font-weight="400" text-anchor="start">on the desktop and in the game.</text>
+<circle cx="80" cy="312" r="6" fill="#3987E5"/>
+<text x="95" y="318" font-size="18" fill="#ECEDEF" font-weight="600" text-anchor="start">CPU</text>
+<circle cx="164" cy="312" r="6" fill="#D55181"/>
+<text x="179" y="318" font-size="18" fill="#ECEDEF" font-weight="600" text-anchor="start">GPU</text>
+<circle cx="250" cy="312" r="6" fill="#199E70"/>
+<text x="265" y="318" font-size="18" fill="#ECEDEF" font-weight="600" text-anchor="start">Memory</text>
+<circle cx="368" cy="312" r="6" fill="#C98500"/>
+<text x="383" y="318" font-size="18" fill="#ECEDEF" font-weight="600" text-anchor="start">Storage</text>
+</g>
 </svg>
