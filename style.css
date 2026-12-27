@@ -14,7 +14,7 @@ body {
   font-variant-numeric: tabular-nums; overflow-x: hidden;
 }
 .wrap { width: min(100% - 2.5rem, 78rem); margin-inline: auto; }
-section[id] { scroll-margin-top: 2rem; }
+section[id] { scroll-margin-top: 6rem; } /* clears the sticky nav */
 a { color: inherit; text-underline-offset: .2em; text-decoration-color: var(--muted); }
 a:hover { text-decoration-color: currentColor; }
 :focus-visible { outline: 2px solid var(--cpu); outline-offset: 3px; border-radius: 4px; }
@@ -31,7 +31,15 @@ legend { padding: 0; margin-bottom: .5rem; }
 .intro { display: grid; gap: 1rem; }
 .intro p { max-width: 38rem; color: var(--soft); font-size: 1.2rem; }
 
-.top { display: flex; justify-content: space-between; align-items: center; padding-block: 1.6rem; gap: 1rem; }
+/* Sticky nav: full-bleed translucent bar (box-shadow + clip-path extend it past .wrap) */
+.top {
+  display: flex; justify-content: space-between; align-items: center; padding-block: 1.1rem; gap: 1rem;
+  position: sticky; top: 0; z-index: 10;
+  background: rgb(15 15 16 / .86); box-shadow: 0 0 0 100vmax rgb(15 15 16 / .86); clip-path: inset(0 -100vmax);
+  backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid transparent; transition: border-color .2s;
+}
+.top.stuck { border-bottom-color: var(--hair); }
 .mark { font-weight: 400; letter-spacing: .14em; color: var(--muted); text-decoration: none; white-space: nowrap; }
 .mark b { color: var(--ink); font-weight: 700; }
 nav { display: flex; gap: 1.75rem; }

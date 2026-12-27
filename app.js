@@ -349,6 +349,13 @@ fetch("https://api.github.com/repos/RevvLabs/PCStatsMonitor/releases/latest")
   })
   .catch(() => {}); // the buttons already point at the releases page
 
+/* ---------- Sticky nav: hairline once the page scrolls under it ---------- */
+
+const navBar = $(".top");
+const markStuck = () => navBar.classList.toggle("stuck", scrollY > 8);
+addEventListener("scroll", markStuck, { passive: true });
+markStuck();
+
 /* ---------- Go ---------- */
 
 // Phones start with a shorter pill so it stays readable; everything can be switched back on
