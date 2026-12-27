@@ -37,7 +37,7 @@ public sealed class LhmSensorProvider : ISensorProvider
     // Kinds where several sensors are bound in priority order and the first
     // non-zero reading wins per refresh (e.g. Arrow Lake "CPU Package" power reads 0;
     // "CPU Cores" / "CPU Platform" act as live fallbacks).
-    private static readonly HashSet<MetricKind> MultiBindKinds = new() { MetricKind.CpuPower };
+    private static readonly HashSet<MetricKind> MultiBindKinds = new() { MetricKind.CpuPower, MetricKind.GpuPower };
 
     // Identity strings
     private string _cpuName = "Unknown CPU";
@@ -137,7 +137,8 @@ public sealed class LhmSensorProvider : ISensorProvider
                 // Explicit override:
                 // 1. If we already bound GpuLoad, but this sensor is D3D 3D (which accurately reflects Windows Task Manager load), replace it!
                 // 2. If we already bound CpuFanRpm to a generic Fan #, but this sensor is explicitly named CPU, replace it!
-                // 3. If we already bound CpuTempPackage (e.g. Core Max), but this sensor is the canonical "CPU Package", replace it!
+                // 3. If we already bound CpuTempPackage, prefer "Core (Tdie)"/"Core (Tctl/Tdie)" (AMD Ryzen authoritative junction temp)
+                //    over "CPU Package", but allow "CPU Package" on Intel where Tdie doesn't exist.
                 if (seen.Contains(kind))
                 {
                     // Only override a binding already owned by THIS hardware — on multi-GPU
@@ -156,10 +157,29 @@ public sealed class LhmSensorProvider : ISensorProvider
                         _bindings.RemoveAll(b => b.Hardware == hw && b.Kind == MetricKind.CpuFanRpm);
                         _log.LogDebug("Overriding CpuFanRpm generic binding with explicit CPU fan sensor");
                     }
-                    else if (sameHwBound && kind == MetricKind.CpuTempPackage && sensor.Name.Equals("CPU Package", StringComparison.OrdinalIgnoreCase))
+                    else if (sameHwBound && kind == MetricKind.CpuTempPackage)
                     {
-                        _bindings.RemoveAll(b => b.Hardware == hw && b.Kind == MetricKind.CpuTempPackage);
-                        _log.LogDebug("Overriding CpuTempPackage binding with canonical CPU Package sensor");
+                        bool isTdie = sensor.Name.Equals("Core (Tdie)", StringComparison.OrdinalIgnoreCase)
+                                   || sensor.Name.Equals("Core (Tctl/Tdie)", StringComparison.OrdinalIgnoreCase);
+                        bool isCpuPackage = sensor.Name.Equals("CPU Package", StringComparison.OrdinalIgnoreCase);
+                        bool existingIsTdie = _bindings.Any(b => b.Hardware == hw && b.Kind == MetricKind.CpuTempPackage
+                            && (b.Sensor.Name.Equals("Core (Tdie)", StringComparison.OrdinalIgnoreCase)
+                             || b.Sensor.Name.Equals("Core (Tctl/Tdie)", StringComparison.OrdinalIgnoreCase)));
+
+                        if (isTdie)
+                        {
+                            _bindings.RemoveAll(b => b.Hardware == hw && b.Kind == MetricKind.CpuTempPackage);
+                            _log.LogDebug("Overriding CpuTempPackage binding with AMD Tdie sensor");
+                        }
+                        else if (isCpuPackage && !existingIsTdie)
+                        {
+                            _bindings.RemoveAll(b => b.Hardware == hw && b.Kind == MetricKind.CpuTempPackage);
+                            _log.LogDebug("Overriding CpuTempPackage binding with canonical CPU Package sensor");
+                        }
+                        else
+                        {
+                            continue;
+                        }
                     }
                     else if (sameHwBound && kind == MetricKind.GpuTempCore && hw.HardwareType == HardwareType.GpuAmd
                              && sensor.Name.Equals("GPU Core", StringComparison.OrdinalIgnoreCase))

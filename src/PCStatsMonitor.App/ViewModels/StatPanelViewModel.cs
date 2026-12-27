@@ -19,6 +19,7 @@ public sealed class StatPanelViewModel : INotifyPropertyChanged
     private string _stat3Label = "", _stat3Value = "";
     private string _carouselPosition = "";
     private bool _hasCarousel;
+    private IReadOnlyList<string> _driveLetters = [];
 
     public string Title        { get => _title;         set => Set(ref _title, value); }
     public string Subtitle     { get => _subtitle;      set => Set(ref _subtitle, value); }
@@ -39,6 +40,22 @@ public sealed class StatPanelViewModel : INotifyPropertyChanged
 
     /// <summary>Show the ‹ n/N › nav only when there is more than one drive to cycle.</summary>
     public bool HasCarousel { get => _hasCarousel; set => Set(ref _hasCarousel, value); }
+
+    /// <summary>Partition letters shown as tags in the STORAGE card's drive chip ("C", "D").
+    /// Empty on every other card, which hides the tag strip.</summary>
+    public IReadOnlyList<string> DriveLetters
+    {
+        get => _driveLetters;
+        set
+        {
+            if (_driveLetters.SequenceEqual(value)) return;
+            _driveLetters = value;
+            PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(DriveLetters)));
+            PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(HasDriveLetters)));
+        }
+    }
+
+    public bool HasDriveLetters => _driveLetters.Count > 0;
 
     /// <summary>Raised when a carousel arrow is clicked (payload: -1 = prev, +1 = next).
     /// Wired only by the STORAGE panel's carousel; other cards never fire it.</summary>
@@ -111,6 +128,7 @@ public static class SnapshotFormatter
 
     public static void ApplyStorage(StatPanelViewModel vm, SensorSnapshot snap)
     {
+        vm.DriveLetters = []; // legacy single-drive path has no per-partition info
         double usedBytes  = snap.Get(MetricKind.StorageUsedBytes);
         double totalBytes = snap.Get(MetricKind.StorageTotalBytes);
         double loadPct    = snap.Get(MetricKind.StorageLoadPct);
@@ -142,7 +160,8 @@ public static class SnapshotFormatter
     public static void ApplyDrive(StatPanelViewModel vm, DriveReading d,
                                   double flatTempC = 0, double flatLifePct = -1)
     {
-        vm.Subtitle = string.IsNullOrEmpty(d.Volumes) ? d.Model : $"{d.Model} · {d.Volumes}";
+        vm.Subtitle = DriveLabel.FormatModel(d.Model);
+        vm.DriveLetters = DriveLabel.Letters(d.Volumes);
         vm.ProgressPercent = d.LoadPct;
         vm.GaugeCaption = "USED";
 
@@ -161,7 +180,11 @@ public static class SnapshotFormatter
         vm.Stat3Value = lifePct >= 0 ? $"{lifePct:F0}%" : "N/A";
     }
 
-    private static string FormatTemp(double c)  => c > 0 ? $"{c:F1}°C" : "N/A";
+    /// <summary>Display unit for temperatures; set from settings on the UI thread
+    /// (the formatter only ever runs there).</summary>
+    public static TemperatureUnit TemperatureUnit { get; set; } = TemperatureUnit.Celsius;
+
+    private static string FormatTemp(double c)  => c > 0 ? TemperatureFormat.Format(c, TemperatureUnit, 1) : "N/A";
     private static string FormatWatts(double w) => w > 0 ? $"{w:F1} W" : "N/A";
 
     private static string FormatClock(double mhz) =>

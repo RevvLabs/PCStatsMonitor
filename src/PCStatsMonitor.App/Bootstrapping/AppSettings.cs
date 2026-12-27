@@ -95,6 +95,10 @@ public sealed class AppSettings
     /// <summary>Kills all animations (gauge spring, glow pass) for weak machines.</summary>
     public bool PotatoMode { get; set; }
 
+    /// <summary>Display page: one slider drives brightness/contrast on every monitor.
+    /// The values themselves live in the monitors (DDC/CI), not here.</summary>
+    public bool LinkDisplays { get; set; }
+
     /// <summary>Single-tone theme: accent colors collapse to neutral gray.</summary>
     public bool Monotone { get; set; }
 
@@ -114,6 +118,25 @@ public sealed class AppSettings
     /// installed, RunLevel=Highest) launcher task's logon trigger — the installer
     /// creates it disabled, so this defaults to off. See <c>StartupTask</c>.</summary>
     public bool StartWithWindows { get; set; }
+    /// <summary>Unit for every temperature shown (dashboard and overlay). Sensors stay Celsius.</summary>
+    public PCStatsMonitor.Core.TemperatureUnit TemperatureUnit { get; set; } = PCStatsMonitor.Core.TemperatureUnit.Celsius;
+
+    /// <summary>Global shortcuts as text ("Ctrl+Alt+P"); empty = off. Parsed by HotkeyGesture.</summary>
+    public string HotkeyDashboard { get; set; } = "Ctrl+Alt+P";
+    public string HotkeySettings { get; set; } = "Ctrl+Alt+S";
+    public string HotkeyOverlay { get; set; } = "Alt+M";
+
+    public IReadOnlyDictionary<HotkeyAction, PCStatsMonitor.Core.HotkeyGesture?> GetHotkeyBindings() =>
+        new Dictionary<HotkeyAction, PCStatsMonitor.Core.HotkeyGesture?>
+        {
+            [HotkeyAction.OpenDashboard] = PCStatsMonitor.Core.HotkeyGesture.Parse(HotkeyDashboard),
+            [HotkeyAction.OpenSettings]  = PCStatsMonitor.Core.HotkeyGesture.Parse(HotkeySettings),
+            [HotkeyAction.ToggleOverlay] = PCStatsMonitor.Core.HotkeyGesture.Parse(HotkeyOverlay),
+        };
+
+    /// <summary>Compact identity of the current bindings, to skip needless re-registration.</summary>
+    [System.Text.Json.Serialization.JsonIgnore]
+    public string HotkeyBindingsKey => $"{HotkeyDashboard}|{HotkeySettings}|{HotkeyOverlay}";
 
     /// <summary>Raised after Save(); used to toggle the tray icon live. Events are
     /// never serialized, so no JsonIgnore is needed.</summary>

@@ -139,12 +139,40 @@ def banner():
     s.write("banner.svg")
 
 
+def text_width(s, size, weight=400):
+    """Rough Inter advance width; good enough to size chips around text."""
+    return len(s) * size * (0.6 if weight >= 600 else 0.56)
+
+
+def chip(svg, right, cy, label, size, letters=()):
+    """StatPanelView's hardware chip: boxed white name, then one amber tag per partition."""
+    tag_w = [size * 0.9 + 14 for _ in letters]
+    extra = (16 + sum(tag_w) + 6 * (len(letters) - 1) + 6) if letters else 0
+    w = text_width(label, size, 500) + 26 + extra
+    x, h = right - w, size + 14
+    svg.add(f'<rect x="{x:.0f}" y="{cy - h / 2:.0f}" width="{w:.0f}" height="{h:.0f}" rx="9" '
+            f'fill="#1D1F23" stroke="#2C2E33" stroke-width="2"/>')
+    svg.text(round(x + 13), round(cy + size * 0.36), label, size, INK, 500)
+    if letters:
+        tx = x + 13 + text_width(label, size, 500) + 10
+        svg.add(f'<rect x="{tx:.0f}" y="{cy - 8:.0f}" width="2" height="16" fill="#34363C"/>')
+        tx += 12
+        for letter, lw in zip(letters, tag_w):
+            svg.add(f'<rect x="{tx:.0f}" y="{cy - h / 2 + 4:.0f}" width="{lw:.0f}" height="{h - 8:.0f}" rx="6" fill="#2A2410"/>')
+            svg.text(round(tx + lw / 2), round(cy + size * 0.36), letter, size, "#E5B84A", 600, "middle")
+            tx += lw + 6
+
+
 def dashboard():
     s = Svg(1200, 800, "The dashboard: live gauges for CPU, GPU, memory and storage as a game starts up")
     s.add(f'<rect x="1" y="1" width="1198" height="798" rx="16" fill="{BG}" stroke="{LINE}" stroke-width="2"/>')
     s.text(40, 62, 'PC STATS<tspan font-weight="300" fill="#8B8F96" dx="12">MONITOR</tspan>', 23, INK, 700, spacing=3)
+    # Motherboard chip beside the title, green "Live" status on the right
+    w = text_width("Gigabyte B860M EAGLE WIFI6", 15) + 26
+    s.add(f'<rect x="352" y="38" width="{w:.0f}" height="32" rx="9" fill="#1A1B1E" stroke="#26272B" stroke-width="2"/>')
+    s.text(365, 59, "Gigabyte B860M EAGLE WIFI6", 15, "#9A9DA3")
     s.add(f'<circle class="pulse" cx="1092" cy="54" r="6" fill="{LIVE}"/>')
-    s.text(1108, 61, "LIVE", 17, MUTED, 600, spacing=2)
+    s.text(1108, 61, "Live", 18, LIVE, 500)
     s.add(f'<path d="M1 96H1199" stroke="{HAIR}" stroke-width="2"/>')
 
     ghz = ["791 MHz", "4.4 GHz", "4.8 GHz", "4.7 GHz", "1.9 GHz"]
@@ -162,7 +190,7 @@ def dashboard():
             ("TOTAL RAM", ["15.7 GB"] * N), ("USED RAM", ["7.5 GB", "8.9 GB", "9.9 GB", "9.9 GB", "8.6 GB"]),
             ("FREE RAM", ["8.2 GB", "6.8 GB", "5.8 GB", "5.8 GB", "7.1 GB"]),
             ("USAGE", [f"{v}%" for v in MEM_LOAD])]),
-        ("STORAGE", "System Drive", STO, STO_LOAD, "USED", [
+        ("STORAGE", "WD Blue SN5100 500 GB", STO, STO_LOAD, "USED", [
             ("TEMPERATURE", ["38°C", "41°C", "42°C", "41°C", "40°C"]), ("USED SPACE", ["332 / 465 GB"] * N),
             ("ACTIVITY", ["0%", "64%", "12%", "6%", "2%"]), ("DRIVE LIFE", ["99%"] * N)]),
     ]
@@ -171,7 +199,7 @@ def dashboard():
         s.add(f'<rect x="{x}" y="{y}" width="562" height="314" rx="22" fill="{CARD}" stroke="{HAIR}" stroke-width="2"/>')
         s.add(f'<circle cx="{x + 34}" cy="{y + 38}" r="7" fill="{color}"/>')
         s.text(x + 54, y + 45, name, 20, INK, 700, spacing=.5)
-        s.text(x + 532, y + 44, sub, 15, MUTED, anchor="end")
+        chip(s, x + 532, y + 39, sub, 15, ("C",) if name == "STORAGE" else ())
         gx, gy = x + 126, y + 178
         s.gauge(gx, gy, 82, 12, color, load, i * .1)
         s.ticker(gx, gy + 7, [f"{v}%" for v in load], 38, weight=600, anchor="middle")
@@ -230,23 +258,26 @@ def overlay():
           '<rect x="164" y="-28" width="8" height="9" rx="3" fill="#FFE7B0"/><rect y="-26" width="6" height="9" rx="3" fill="#FF5A4E"/></g>'
           f'<g transform="translate(38 0)"><g class="w">{wheel}</g></g><g transform="translate(134 0)"><g class="w">{wheel}</g></g></g>')
 
-    # Overlay pill: OverlayWindow's plate (#E60D0D0F, 15% white border, white text)
-    px, py, pw, ph = 318, 34, 850, 62
+    # Overlay pill: OverlayPill's plate (#E60D0D0F, 15% white border); labels wear the
+    # metric color, the value is white and the temperature / used size is a dimmer run
+    pw, ph, py = 782, 62, 34
+    px = 1168 - pw
     s.add(f'<rect x="{px}" y="{py}" width="{pw}" height="{ph}" rx="31" fill="#0D0D0F" fill-opacity=".9" '
           'stroke="#FFF" stroke-opacity=".15" stroke-width="2"/>')
     ct, gt = (53, 61, 68, 67, 58), (46, 57, 66, 67, 54)
     ram = (7.5, 8.9, 9.9, 9.9, 8.6)
+    dim = lambda t: f'<tspan font-size="20" font-weight="500" fill="#9A9DA3" dx="9">{t}</tspan>'
     groups = [
-        ("FPS", FPS, 0, 52),
-        ("CPU", [f"{a}% · {b}°C" for a, b in zip(CPU_LOAD, ct)], 160, 52),
-        ("GPU", [f"{a}% · {b}°C" for a, b in zip(GPU_LOAD, gt)], 370, 54),
-        ("RAM", [f"{a} GB · {b}%" for a, b in zip(ram, MEM_LOAD)], 582, 54),
+        ("FPS", "#ECEDEF", [str(v) for v in FPS], 0, 52),
+        ("CPU", CPU, [f"{a}%{dim(f'{b}°C')}" for a, b in zip(CPU_LOAD, ct)], 140, 52),
+        ("GPU", GPU, [f"{a}%{dim(f'{b}°C')}" for a, b in zip(GPU_LOAD, gt)], 336, 54),
+        ("RAM", MEM, [f"{b}%{dim(f'{a} GB')}" for a, b in zip(ram, MEM_LOAD)], 534, 54),
     ]
-    for label, values, dx, lw in groups:
+    for label, color, values, dx, lw in groups:
         gx = px + 34 + dx
         if dx:
-            s.add(f'<rect x="{gx - 24}" y="{py + 20}" width="2" height="22" fill="#FFF" fill-opacity=".14"/>')
-        s.text(gx, py + 38, label, 17, "#FFF", 500, spacing=1)
+            s.add(f'<rect x="{gx - 22}" y="{py + 20}" width="2" height="22" fill="#FFF" fill-opacity=".18"/>')
+        s.text(gx, py + 38, label, 17, color, 600, spacing=1)
         s.ticker(gx + lw, py + 39, values, 23, fill="#FFF", weight=600)
     s.add("</g>")
     s.write("overlay.svg")

@@ -14,7 +14,8 @@
 </p>
 
 PC Stats Monitor puts your CPU, GPU, memory and storage on four live gauges, and your FPS on a
-small overlay that sits on top of your game. It lives in the system tray and stays out of the way.
+small overlay that sits on top of your game. It can also set your monitors' brightness and contrast.
+It lives in the system tray and stays out of the way.
 
 ## Dashboard
 
@@ -23,7 +24,8 @@ small overlay that sits on top of your game. It lives in the system tray and sta
 </p>
 
 - Load, temperature, clock speed, power draw and fan speed, wherever your hardware exposes them
-- Several drives? Flip through them on the storage panel
+- Several drives? Flip through them on the storage panel, with each drive's partitions tagged
+- Temperatures in °C or °F
 - Fast metrics refresh every second and slow ones less often. Polling pauses while the window is hidden
 - **Potato mode** turns off the rings and animations for minimal resource usage
 
@@ -38,7 +40,27 @@ small overlay that sits on top of your game. It lives in the system tray and sta
 - CPU and GPU load and temperature, RAM and disk, each of which you can switch off
 - Click-through, always on top, never steals focus, hidden from Alt-Tab
 - Change the position, monitor, size, font, opacity, background and corners, and see it update live
-- <kbd>Alt</kbd> + <kbd>M</kbd> shows or hides it from inside a game
+- <kbd>Alt</kbd> + <kbd>M</kbd> shows or hides it from inside a game (you can change the keys)
+
+## Brightness and contrast
+
+- Change each monitor's real backlight and contrast from Settings → Brightness, the same as its
+  on-screen menu buttons, using DDC/CI. Laptop screens get brightness through Windows
+- **Link all** moves every monitor together, and **Day** / **Night** presets set them in one click
+- Values are read from the monitors themselves, so nothing fights Night Light or colour profiles
+- A monitor that doesn't answer over DDC/CI (switched off in its menu, or behind some docks and
+  KVM switches) is shown as not adjustable
+
+## Keyboard shortcuts
+
+These work from anywhere, even while a game has focus. Change any of them, or turn it off,
+in Settings → Shortcuts.
+
+| Action | Default |
+|---|---|
+| Open the dashboard | <kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>P</kbd> |
+| Open settings | <kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>S</kbd> |
+| Show or hide the overlay | <kbd>Alt</kbd> + <kbd>M</kbd> |
 
 ### How the FPS counter works
 

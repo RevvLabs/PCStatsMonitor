@@ -30,16 +30,14 @@ public partial class OverlayWindow : Window
         _settings = settings;
         _fpsReader = fpsReader;
         InitializeComponent();
+        if (_settings != null)
+            Pill.ApplySettings(_settings); // before the first Apply: temps/unit come from settings
 
         if (_pump != null)
         {
             _pump.SnapshotPublished += OnSnapshot;
             Apply(_pump.Current);
         }
-
-        ApplyVisibility();
-        ApplyStyle();
-        ApplyScale();
 
         Opened += (_, _) =>
         {
@@ -90,154 +88,21 @@ public partial class OverlayWindow : Window
 
     private void Apply(SensorSnapshot snap)
     {
-        if (_settings?.OverlayShowFps == true)
-        {
-            string? fps = _fpsReader?.Invoke();
-            FpsText.Text = string.IsNullOrWhiteSpace(fps) ? "—" : fps;
-        }
-
-        bool temps = _settings?.OverlayShowTemps ?? true;
-        CpuText.Text = FormatLoadTemp(snap, MetricKind.CpuLoad, MetricKind.CpuTempPackage, temps);
-        GpuText.Text = FormatLoadTemp(snap, MetricKind.GpuLoad, MetricKind.GpuTempCore, temps);
-
-        if (snap.Has(MetricKind.RamUsedBytes))
-        {
-            double usedGb = snap.Get(MetricKind.RamUsedBytes) / (1024.0 * 1024 * 1024);
-            RamText.Text = snap.Has(MetricKind.RamLoadPct)
-                ? $"{usedGb:0.0} GB · {snap.Get(MetricKind.RamLoadPct):0}%"
-                : $"{usedGb:0.0} GB";
-        }
-        else
-        {
-            RamText.Text = "—";
-        }
-
-        DiskText.Text = FormatLoadTemp(snap, MetricKind.StorageLoadPct, MetricKind.StorageTempC, temps);
-    }
-
-    private static string FormatLoadTemp(SensorSnapshot snap, MetricKind load, MetricKind temp, bool withTemp)
-    {
-        if (!snap.Has(load) && !(withTemp && snap.Has(temp)))
-            return snap.Has(load) ? $"{snap.Get(load):0}%" : "—";
-        string s = snap.Has(load) ? $"{snap.Get(load):0}%" : "—";
-        if (withTemp && snap.Has(temp))
-            s += $" · {snap.Get(temp):0}°C";
-        return s;
+        // FPS reading costs an ETW lookup — only when the metric is shown
+        string? fps = _settings?.OverlayShowFps == true ? _fpsReader?.Invoke() : null;
+        Pill.Apply(snap, fps);
     }
 
     /// <summary>Applies every overlay customization setting. Public: App calls it
     /// when settings change while the overlay is open (live preview).</summary>
     public void ApplySettings()
     {
-        ApplyVisibility();
-        ApplyStyle();
-        ApplyScale();
+        if (_settings != null)
+            Pill.ApplySettings(_settings);
         Reposition();
-        // Temps toggle changes the value strings — re-render from latest data
+        // Temps/unit toggles change the value strings — re-render from latest data
         if (_pump != null)
             Apply(_pump.Current);
-    }
-
-    // Order MUST mirror the SettingOverlayFont ComboBox items in MainWindow.axaml.
-    // Cascadia Mono ships with Windows 11 only — the Consolas fallback covers Win10.
-    private static readonly string[] FontOptions =
-        { "Inter", "Segoe UI", "Consolas", "Bahnschrift", "Arial", "Cascadia Mono, Consolas", "Verdana", "Tahoma" };
-
-
-    private void ApplyStyle()
-    {
-        if (_settings is null) return;
-
-        // Font sizes: labels scale down from the value size, floor 7
-        double fs = Math.Clamp(_settings.OverlayFontSize, 8, 20);
-        double ls = Math.Max(7, fs * 0.76);
-        int fontIdx = Math.Clamp(_settings.OverlayFontIndex, 0, FontOptions.Length - 1);
-        var valueFont = Avalonia.Media.FontFamily.Parse(FontOptions[fontIdx] + ", Segoe UI");
-        foreach (var t in new[] { FpsText, CpuText, GpuText, RamText, DiskText })
-        {
-            t.FontSize = fs;
-            t.FontFamily = valueFont;
-            // Keep the anti-jitter width proportional to the font
-            t.MinWidth = (t == RamText ? 70 : t == FpsText ? 30 : 56) * (fs / 10.5);
-        }
-
-        // Identity: metric word label, or hand-drawn vector icon - never both
-        bool icons = _settings.OverlayIcons;
-        var labels = new[] { FpsLabel, CpuLabel, GpuLabel, RamLabel, DiskLabel };
-        var iconBoxes = new[] { FpsIconBox, CpuIconBox, GpuIconBox, RamIconBox, DiskIconBox };
-        double iconSize = Math.Max(11, fs * 1.15);
-        for (int i = 0; i < labels.Length; i++)
-        {
-            labels[i].IsVisible = !icons;
-            labels[i].FontFamily = valueFont;
-            labels[i].FontSize = ls;
-            iconBoxes[i].IsVisible = icons;
-            iconBoxes[i].Width = iconSize;
-            iconBoxes[i].Height = iconSize;
-        }
-
-        // Corner style
-        Plate.CornerRadius = _settings.OverlayCorner switch
-        {
-            Bootstrapping.OverlayCorner.Rounded   => new CornerRadius(8),
-            Bootstrapping.OverlayCorner.Rectangle => new CornerRadius(0),
-            _ => new CornerRadius(99),
-        };
-
-        // Background plate: preset color at chosen opacity, or nothing at all
-        if (_settings.OverlayBackground == Bootstrapping.OverlayBackground.Invisible)
-        {
-            Plate.Background = Avalonia.Media.Brushes.Transparent;
-            Plate.BorderThickness = new Thickness(0);
-        }
-        else
-        {
-            var baseColor = _settings.OverlayBackground switch
-            {
-                Bootstrapping.OverlayBackground.Black => Avalonia.Media.Color.FromRgb(0x00, 0x00, 0x00),
-                Bootstrapping.OverlayBackground.Slate => Avalonia.Media.Color.FromRgb(0x1B, 0x24, 0x30),
-                _ => Avalonia.Media.Color.FromRgb(0x0D, 0x0D, 0x0F),
-            };
-            byte a = (byte)(Math.Clamp(_settings.OverlayOpacity, 0.0, 1.0) * 255);
-            Plate.Background = new Avalonia.Media.SolidColorBrush(
-                Avalonia.Media.Color.FromArgb(a, baseColor.R, baseColor.G, baseColor.B));
-            // Near-zero opacity: drop the border too, otherwise an empty outline floats
-            Plate.BorderThickness = new Thickness(a < 13 ? 0 : 1);
-        }
-    }
-
-    private void ApplyVisibility()
-    {
-        bool fps  = _settings?.OverlayShowFps  ?? false;
-        bool cpu  = _settings?.OverlayShowCpu  ?? true;
-        bool gpu  = _settings?.OverlayShowGpu  ?? true;
-        bool ram  = _settings?.OverlayShowRam  ?? true;
-        bool disk = _settings?.OverlayShowDisk ?? false;
-
-        FpsGroup.IsVisible  = fps;
-        CpuGroup.IsVisible  = cpu;
-        GpuGroup.IsVisible  = gpu;
-        RamGroup.IsVisible  = ram;
-        DiskGroup.IsVisible = disk;
-
-        // A separator shows only between two visible groups: before each visible
-        // group that has at least one visible group ahead of it.
-        Sep0.IsVisible = cpu && fps;
-        Sep1.IsVisible = gpu && (fps || cpu);
-        Sep2.IsVisible = ram && (fps || cpu || gpu);
-        Sep3.IsVisible = disk && (fps || cpu || gpu || ram);
-    }
-
-    private void ApplyScale()
-    {
-        double s = (_settings?.OverlaySize ?? Bootstrapping.OverlaySize.Medium) switch
-        {
-            Bootstrapping.OverlaySize.Small => 0.8,
-            Bootstrapping.OverlaySize.Large => 1.3,
-            _ => 1.0,
-        };
-        RootScale.LayoutTransform = new Avalonia.Media.ScaleTransform(s, s);
-        // Scaling changes the desired size; SizeChanged → Reposition re-pins the corner
     }
 
     /// <summary>Pins the pill to the configured screen place (working area, so

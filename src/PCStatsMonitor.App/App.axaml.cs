@@ -28,7 +28,7 @@ public class App : Application
 #endif
     private IServiceProvider? _services;
     private Avalonia.Threading.DispatcherTimer? _trimTimer;
-    private GlobalHotkey? _hotkey;
+    private GlobalHotkeys? _hotkeys;
 
     public override void Initialize() => AvaloniaXamlLoader.Load(this);
 
@@ -174,18 +174,42 @@ public class App : Application
             _guard.ShowWindowRequested += () =>
                 Avalonia.Threading.Dispatcher.UIThread.Post(window.ShowAndActivate);
 
-            // Alt+M toggles the overlay from anywhere (game focused included).
-            // Save() fires Changed → SyncOverlay + tray check refresh reuse the
-            // exact same path as the settings toggle.
+            // Global shortcuts (user-rebindable in Settings → Shortcuts) work from
+            // anywhere, game focused included. The overlay toggle goes through
+            // Save() → Changed → SyncOverlay, the same path as the settings switch.
             if (OperatingSystem.IsWindows())
             {
-                _hotkey = new GlobalHotkey(() =>
+                var hotkeys = new GlobalHotkeys(action =>
                     Avalonia.Threading.Dispatcher.UIThread.Post(() =>
                     {
-                        settings.ShowOverlay = !settings.ShowOverlay;
-                        settings.Save();
-                        window.RefreshOverlayToggle();
+                        switch (action)
+                        {
+                            case HotkeyAction.ToggleOverlay:
+                                settings.ShowOverlay = !settings.ShowOverlay;
+                                settings.Save();
+                                window.RefreshOverlayToggle();
+                                break;
+                            case HotkeyAction.OpenDashboard:
+                                window.ShowAndActivate();
+                                window.ShowDashboard();
+                                break;
+                            case HotkeyAction.OpenSettings:
+                                window.ShowAndActivate();
+                                window.OpenSettingsPage();
+                                break;
+                        }
                     }));
+                _hotkeys = hotkeys;
+                window.Hotkeys = hotkeys;
+                string applied = settings.HotkeyBindingsKey;
+                hotkeys.Apply(settings.GetHotkeyBindings());
+                settings.Changed += () =>
+                {
+                    // Re-register only when a binding actually changed
+                    if (!OperatingSystem.IsWindows() || settings.HotkeyBindingsKey == applied) return;
+                    applied = settings.HotkeyBindingsKey;
+                    hotkeys.Apply(settings.GetHotkeyBindings());
+                };
             }
 
             // Periodic working-set maintenance: startup leaves ~150 MB of one-time
@@ -233,7 +257,7 @@ public class App : Application
                 _fps?.Dispose(); // stops the ETW session — must not outlive the process
 #endif
                 if (OperatingSystem.IsWindows())
-                    _hotkey?.Dispose();
+                    _hotkeys?.Dispose();
                 _tray?.Dispose();
                 _guard?.Dispose();
             };

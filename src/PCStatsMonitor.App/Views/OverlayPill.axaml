@@ -1,0 +1,122 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="PCStatsMonitor.App.Views.OverlayPill"
+             FontFamily="Inter, Segoe UI">
+
+  <!-- The HUD pill, shared by the click-through OverlayWindow and the live preview
+       in Settings → Overlay so both always look identical.
+       Values hug their content (no reserved MinWidth, which left dead space after
+       short values like "0"); tabular digits keep the width steady while numbers
+       tick, so it only changes when a value gains or loses a digit.
+       Icons: every Path draws on a FIXED 16x16 canvas (Stretch=None) with its
+       visual center at y=8, wrapped in a Viewbox sized from code — keeps all icons
+       identically scaled and vertically centered. -->
+  <UserControl.Styles>
+    <Style Selector="StackPanel.group">
+      <Setter Property="Orientation" Value="Horizontal"/>
+      <Setter Property="Spacing" Value="5"/>
+      <Setter Property="VerticalAlignment" Value="Center"/>
+    </Style>
+    <Style Selector="TextBlock.value">
+      <Setter Property="FontWeight" Value="SemiBold"/>
+      <Setter Property="Foreground" Value="#FFFFFF"/>
+      <Setter Property="VerticalAlignment" Value="Center"/>
+      <Setter Property="FontFeatures" Value="+tnum"/>
+    </Style>
+    <Style Selector="TextBlock.secondary">
+      <Setter Property="FontWeight" Value="Medium"/>
+      <Setter Property="Foreground" Value="#9A9DA3"/>
+      <Setter Property="VerticalAlignment" Value="Center"/>
+      <Setter Property="FontFeatures" Value="+tnum"/>
+    </Style>
+    <Style Selector="TextBlock.label">
+      <Setter Property="FontWeight" Value="SemiBold"/>
+      <Setter Property="LetterSpacing" Value="0.8"/>
+      <Setter Property="VerticalAlignment" Value="Center"/>
+    </Style>
+    <Style Selector="Viewbox.icon">
+      <Setter Property="VerticalAlignment" Value="Center"/>
+    </Style>
+    <Style Selector="Path.icon">
+      <Setter Property="StrokeThickness" Value="1.3"/>
+      <Setter Property="StrokeJoin" Value="Round"/>
+      <Setter Property="StrokeLineCap" Value="Round"/>
+      <Setter Property="Width" Value="16"/>
+      <Setter Property="Height" Value="16"/>
+      <Setter Property="Stretch" Value="None"/>
+    </Style>
+    <Style Selector="Border.sep">
+      <Setter Property="Width" Value="1"/>
+      <Setter Property="Background" Value="#2EFFFFFF"/>
+      <Setter Property="VerticalAlignment" Value="Center"/>
+    </Style>
+  </UserControl.Styles>
+
+  <LayoutTransformControl Name="RootScale">
+    <Border Name="Plate" Background="#E60D0D0F"
+            BorderBrush="#26FFFFFF" BorderThickness="1"
+            CornerRadius="99" Padding="12,5">
+      <StackPanel Name="Row" Orientation="Horizontal" Spacing="10" VerticalAlignment="Center">
+
+        <StackPanel Name="FpsGroup" Classes="group">
+          <!-- speedometer: dial arc + needle; spans y ~3.5..12.5, center 8 -->
+          <Viewbox Name="FpsIconBox" Classes="icon">
+            <Path Name="FpsIcon" Classes="icon" Data="M2,11.5 A6.2,6.2 0 0 1 14,11.5 M8,11.5 L11.2,6.5"/>
+          </Viewbox>
+          <TextBlock Name="FpsLabel" Classes="label" Text="FPS"/>
+          <TextBlock Name="FpsText" Classes="value" Text="—"/>
+          <TextBlock Name="FpsUnit" Classes="secondary" Text="FPS"/>
+        </StackPanel>
+
+        <Border Name="Sep0" Classes="sep"/>
+
+        <StackPanel Name="CpuGroup" Classes="group">
+          <!-- chip: frame + core + pins; spans 1.5..14.5 both axes, center 8 -->
+          <Viewbox Name="CpuIconBox" Classes="icon">
+            <Path Name="CpuIcon" Classes="icon" Data="M4,4 H12 V12 H4 Z M6.5,6.5 H9.5 V9.5 H6.5 Z M6,1.5 V4 M10,1.5 V4 M6,12 V14.5 M10,12 V14.5 M1.5,6 H4 M1.5,10 H4 M12,6 H14.5 M12,10 H14.5"/>
+          </Viewbox>
+          <TextBlock Name="CpuLabel" Classes="label" Text="CPU"/>
+          <TextBlock Name="CpuText" Classes="value" Text="—"/>
+          <TextBlock Name="CpuTemp" Classes="secondary"/>
+        </StackPanel>
+
+        <Border Name="Sep1" Classes="sep"/>
+
+        <StackPanel Name="GpuGroup" Classes="group">
+          <!-- graphics card: board + fan + bracket pins; spans y 3.25..12.75, center 8 -->
+          <Viewbox Name="GpuIconBox" Classes="icon">
+            <Path Name="GpuIcon" Classes="icon" Data="M1.5,3.25 H14.5 V10.75 H1.5 Z M6,7 A2.2,2.2 0 1 0 10.4,7 A2.2,2.2 0 1 0 6,7 M3.5,10.75 V12.75 M11,10.75 V12.75"/>
+          </Viewbox>
+          <TextBlock Name="GpuLabel" Classes="label" Text="GPU"/>
+          <TextBlock Name="GpuText" Classes="value" Text="—"/>
+          <TextBlock Name="GpuTemp" Classes="secondary"/>
+        </StackPanel>
+
+        <Border Name="Sep2" Classes="sep"/>
+
+        <StackPanel Name="RamGroup" Classes="group">
+          <!-- memory stick: body + chips + pins; spans y 4..12, center 8 -->
+          <Viewbox Name="RamIconBox" Classes="icon">
+            <Path Name="RamIcon" Classes="icon" Data="M1.5,4 H14.5 V10 H1.5 Z M5.5,4 V10 M8.5,4 V10 M11.5,4 V10 M3.5,10 V12 M6.5,10 V12 M9.5,10 V12 M12.5,10 V12"/>
+          </Viewbox>
+          <TextBlock Name="RamLabel" Classes="label" Text="RAM"/>
+          <TextBlock Name="RamText" Classes="value" Text="—"/>
+          <TextBlock Name="RamUsed" Classes="secondary"/>
+        </StackPanel>
+
+        <Border Name="Sep3" Classes="sep"/>
+
+        <StackPanel Name="DiskGroup" Classes="group">
+          <!-- ssd: body + connector slot + indicator; spans y 4.5..11.5, center 8 -->
+          <Viewbox Name="DiskIconBox" Classes="icon">
+            <Path Name="DiskIcon" Classes="icon" Data="M1.5,4.5 H14.5 V11.5 H1.5 Z M3.5,8 H7.5 M10.5,7 H12.5 V9 H10.5 Z"/>
+          </Viewbox>
+          <TextBlock Name="DiskLabel" Classes="label" Text="DISK"/>
+          <TextBlock Name="DiskText" Classes="value" Text="—"/>
+          <TextBlock Name="DiskTemp" Classes="secondary"/>
+        </StackPanel>
+
+      </StackPanel>
+    </Border>
+  </LayoutTransformControl>
+</UserControl>

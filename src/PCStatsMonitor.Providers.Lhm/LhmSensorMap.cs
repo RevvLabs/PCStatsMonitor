@@ -87,8 +87,11 @@ public static class LhmSensorMap
         { new(HardwareType.GpuAmd, SensorType.Clock, "GPU Core"),              MetricKind.GpuClock },
         { new(HardwareType.GpuAmd, SensorType.Power, "GPU Package"),           MetricKind.GpuPower },
         { new(HardwareType.GpuAmd, SensorType.Power, "GPU Total"),             MetricKind.GpuPower },
+        { new(HardwareType.GpuAmd, SensorType.Power, "GPU Board"),             MetricKind.GpuPower },
+        { new(HardwareType.GpuAmd, SensorType.Power, "GPU Chip"),              MetricKind.GpuPower },
         { new(HardwareType.GpuAmd, SensorType.Fan, "GPU Fan 1"),               MetricKind.GpuFanRpm },
         { new(HardwareType.GpuAmd, SensorType.Fan, "GPU Fan"),                 MetricKind.GpuFanRpm },
+        { new(HardwareType.GpuAmd, SensorType.Fan, "GPU Fan 2"),               MetricKind.GpuFanRpm },
         { new(HardwareType.GpuAmd, SensorType.SmallData, "GPU Memory Used"),   MetricKind.GpuMemUsedBytes },
 
         // ── GPU INTEL ────────────────────────────────────────────────────────

@@ -36,13 +36,27 @@
                        LetterSpacing="2.5"
                        Foreground="#6E7176"
                        VerticalAlignment="Center"/>
-            <TextBlock Text="{CompiledBinding MotherboardName}"
-                       FontSize="10"
-                       Foreground="#8FA3B8"
-                       VerticalAlignment="Center"
-                       Margin="12,0,0,0"
-                       TextTrimming="CharacterEllipsis"
-                       MaxWidth="250"/>
+            <!-- Motherboard chip (hover for the full name) -->
+            <StackPanel Orientation="Horizontal" Spacing="6" Margin="10,0,0,0" VerticalAlignment="Center">
+              <StackPanel.Styles>
+                <Style Selector="Border.chip">
+                  <Setter Property="Background" Value="#1A1B1E"/>
+                  <Setter Property="BorderBrush" Value="#26272B"/>
+                  <Setter Property="BorderThickness" Value="1"/>
+                  <Setter Property="CornerRadius" Value="6"/>
+                  <Setter Property="Padding" Value="8,3"/>
+                  <Setter Property="MaxWidth" Value="320"/>
+                </Style>
+                <Style Selector="Border.chip TextBlock">
+                  <Setter Property="FontSize" Value="10"/>
+                  <Setter Property="Foreground" Value="#9A9DA3"/>
+                  <Setter Property="TextTrimming" Value="CharacterEllipsis"/>
+                </Style>
+              </StackPanel.Styles>
+              <Border Classes="chip" ToolTip.Tip="{CompiledBinding MotherboardName}">
+                <TextBlock Text="{CompiledBinding MotherboardName}"/>
+              </Border>
+            </StackPanel>
           </StackPanel>
 
           <!-- Live indicator -->
@@ -51,10 +65,9 @@
                       VerticalAlignment="Center"
                       Spacing="7">
             <Ellipse Name="LiveDot" Width="6" Height="6" Fill="#2ECC71"/>
-            <TextBlock Text="LIVE"
-                       FontSize="9" FontWeight="SemiBold"
-                       LetterSpacing="1.5"
-                       Foreground="#6E7176"
+            <TextBlock Name="LiveText" Text="Live"
+                       FontSize="11" FontWeight="Medium"
+                       Foreground="#2ECC71"
                        VerticalAlignment="Center"/>
           </StackPanel>
 
@@ -242,6 +255,225 @@
             <Style Selector="RadioButton.nav:checked Path">
               <Setter Property="Stroke" Value="#3987E5"/>
             </Style>
+            <!-- ── Settings building blocks (Overlay / Appearance / Shortcuts) ── -->
+            <Style Selector="Border.card">
+              <Setter Property="Background" Value="#17181A"/>
+              <Setter Property="BorderBrush" Value="#232428"/>
+              <Setter Property="BorderThickness" Value="1"/>
+              <Setter Property="CornerRadius" Value="12"/>
+              <Setter Property="Padding" Value="14,2"/>
+            </Style>
+            <Style Selector="Border.card > StackPanel > Grid.row">
+              <Setter Property="MinHeight" Value="40"/>
+            </Style>
+            <Style Selector="Border.divider">
+              <Setter Property="Height" Value="1"/>
+              <Setter Property="Background" Value="#1F2023"/>
+            </Style>
+            <Style Selector="TextBlock.section">
+              <Setter Property="FontSize" Value="10"/>
+              <Setter Property="FontWeight" Value="SemiBold"/>
+              <Setter Property="LetterSpacing" Value="1.3"/>
+              <Setter Property="Foreground" Value="#6E7176"/>
+            </Style>
+            <Style Selector="TextBlock.rowTitle">
+              <Setter Property="FontSize" Value="13"/>
+              <Setter Property="Foreground" Value="#DFE0E3"/>
+              <Setter Property="VerticalAlignment" Value="Center"/>
+            </Style>
+            <Style Selector="TextBlock.rowSub">
+              <Setter Property="FontSize" Value="11"/>
+              <Setter Property="Foreground" Value="#6E7176"/>
+              <Setter Property="Margin" Value="0,2,0,0"/>
+            </Style>
+            <Style Selector="TextBlock.readout">
+              <Setter Property="FontSize" Value="12"/>
+              <Setter Property="FontWeight" Value="SemiBold"/>
+              <Setter Property="Foreground" Value="#ECEDEF"/>
+              <Setter Property="TextAlignment" Value="Right"/>
+              <Setter Property="VerticalAlignment" Value="Center"/>
+            </Style>
+            <Style Selector="Border.kbd">
+              <Setter Property="Background" Value="#1F2023"/>
+              <Setter Property="BorderBrush" Value="#2E3035"/>
+              <Setter Property="BorderThickness" Value="1,1,1,2"/>
+              <Setter Property="CornerRadius" Value="5"/>
+              <Setter Property="Padding" Value="7,2"/>
+              <Setter Property="MinWidth" Value="22"/>
+            </Style>
+            <Style Selector="Border.kbd TextBlock">
+              <Setter Property="FontSize" Value="11"/>
+              <Setter Property="Foreground" Value="#DFE0E3"/>
+              <Setter Property="HorizontalAlignment" Value="Center"/>
+            </Style>
+
+            <!-- Segmented control: a horizontal ListBox (keeps SelectedIndex API) -->
+            <Style Selector="ListBox.seg">
+              <Setter Property="Background" Value="#141517"/>
+              <Setter Property="BorderBrush" Value="#26272B"/>
+              <Setter Property="BorderThickness" Value="1"/>
+              <Setter Property="CornerRadius" Value="7"/>
+              <Setter Property="Padding" Value="2"/>
+              <Setter Property="ScrollViewer.HorizontalScrollBarVisibility" Value="Disabled"/>
+              <Setter Property="ItemsPanel">
+                <ItemsPanelTemplate><StackPanel Orientation="Horizontal" Spacing="2"/></ItemsPanelTemplate>
+              </Setter>
+            </Style>
+            <Style Selector="ListBox.seg ListBoxItem">
+              <Setter Property="Padding" Value="11,4"/>
+              <Setter Property="MinHeight" Value="0"/>
+              <Setter Property="CornerRadius" Value="5"/>
+              <Setter Property="FontSize" Value="11.5"/>
+              <Setter Property="Foreground" Value="#9A9DA3"/>
+              <Setter Property="Cursor" Value="Hand"/>
+            </Style>
+            <Style Selector="ListBox.seg ListBoxItem /template/ ContentPresenter#PART_ContentPresenter">
+              <Setter Property="Background" Value="Transparent"/>
+              <Setter Property="CornerRadius" Value="5"/>
+            </Style>
+            <Style Selector="ListBox.seg ListBoxItem:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+              <Setter Property="Background" Value="#1D1F23"/>
+              <Setter Property="Foreground" Value="#DFE0E3"/>
+            </Style>
+            <Style Selector="ListBox.seg ListBoxItem:selected /template/ ContentPresenter#PART_ContentPresenter">
+              <Setter Property="Background" Value="#2A2D33"/>
+              <Setter Property="Foreground" Value="#F2F3F5"/>
+            </Style>
+            <Style Selector="ListBox.seg ListBoxItem:selected:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+              <Setter Property="Background" Value="#30333A"/>
+              <Setter Property="Foreground" Value="#F2F3F5"/>
+            </Style>
+            <Style Selector="ListBox.seg ListBoxItem:pressed /template/ ContentPresenter#PART_ContentPresenter">
+              <Setter Property="Background" Value="#2A2D33"/>
+            </Style>
+
+            <!-- Position picker: 3×2 mini screen, one cell per dock spot -->
+            <Style Selector="ListBox.posgrid">
+              <Setter Property="Background" Value="#141517"/>
+              <Setter Property="BorderBrush" Value="#2A2C31"/>
+              <Setter Property="BorderThickness" Value="1"/>
+              <Setter Property="CornerRadius" Value="7"/>
+              <Setter Property="Padding" Value="4"/>
+              <Setter Property="ItemsPanel">
+                <ItemsPanelTemplate><UniformGrid Columns="3" Rows="2"/></ItemsPanelTemplate>
+              </Setter>
+            </Style>
+            <Style Selector="ListBox.posgrid ListBoxItem">
+              <Setter Property="Padding" Value="2"/>
+              <Setter Property="MinHeight" Value="0"/>
+              <Setter Property="Cursor" Value="Hand"/>
+            </Style>
+            <Style Selector="ListBox.posgrid ListBoxItem /template/ ContentPresenter#PART_ContentPresenter">
+              <Setter Property="Background" Value="Transparent"/>
+            </Style>
+            <Style Selector="ListBox.posgrid ListBoxItem Border">
+              <Setter Property="Width" Value="22"/>
+              <Setter Property="Height" Value="10"/>
+              <Setter Property="CornerRadius" Value="3"/>
+              <Setter Property="Background" Value="#2A2C31"/>
+            </Style>
+            <Style Selector="ListBox.posgrid ListBoxItem:pointerover Border">
+              <Setter Property="Background" Value="#3A3D44"/>
+            </Style>
+            <Style Selector="ListBox.posgrid ListBoxItem:selected Border">
+              <Setter Property="Background" Value="#3987E5"/>
+            </Style>
+
+            <!-- Background swatches -->
+            <Style Selector="ListBox.swatches">
+              <Setter Property="Background" Value="Transparent"/>
+              <Setter Property="ItemsPanel">
+                <ItemsPanelTemplate><StackPanel Orientation="Horizontal" Spacing="6"/></ItemsPanelTemplate>
+              </Setter>
+            </Style>
+            <Style Selector="ListBox.swatches ListBoxItem">
+              <Setter Property="Padding" Value="3"/>
+              <Setter Property="MinHeight" Value="0"/>
+              <Setter Property="CornerRadius" Value="99"/>
+              <Setter Property="BorderThickness" Value="2"/>
+              <Setter Property="BorderBrush" Value="Transparent"/>
+              <Setter Property="Cursor" Value="Hand"/>
+            </Style>
+            <Style Selector="ListBox.swatches ListBoxItem /template/ ContentPresenter#PART_ContentPresenter">
+              <Setter Property="Background" Value="Transparent"/>
+              <Setter Property="CornerRadius" Value="99"/>
+            </Style>
+            <Style Selector="ListBox.swatches ListBoxItem:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+              <Setter Property="BorderBrush" Value="#3A3D44"/>
+            </Style>
+            <Style Selector="ListBox.swatches ListBoxItem:selected /template/ ContentPresenter#PART_ContentPresenter">
+              <Setter Property="BorderBrush" Value="#3987E5"/>
+            </Style>
+            <Style Selector="ListBox.swatches ListBoxItem Ellipse">
+              <Setter Property="Width" Value="18"/>
+              <Setter Property="Height" Value="18"/>
+              <Setter Property="Stroke" Value="#3A3B40"/>
+              <Setter Property="StrokeThickness" Value="1"/>
+            </Style>
+
+            <!-- Metric chips (toggle) -->
+            <Style Selector="ToggleButton.chip">
+              <Setter Property="Background" Value="Transparent"/>
+              <Setter Property="BorderBrush" Value="#2A2C31"/>
+              <Setter Property="BorderThickness" Value="1"/>
+              <Setter Property="CornerRadius" Value="99"/>
+              <Setter Property="Padding" Value="12,4"/>
+              <Setter Property="FontSize" Value="12"/>
+              <Setter Property="Foreground" Value="#9A9DA3"/>
+              <Setter Property="Cursor" Value="Hand"/>
+            </Style>
+            <Style Selector="ToggleButton.chip:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+              <Setter Property="Background" Value="#1B1C1F"/>
+              <Setter Property="BorderBrush" Value="#3A3D44"/>
+              <Setter Property="Foreground" Value="#DFE0E3"/>
+            </Style>
+            <Style Selector="ToggleButton.chip:checked /template/ ContentPresenter#PART_ContentPresenter">
+              <Setter Property="Background" Value="#1C2634"/>
+              <Setter Property="BorderBrush" Value="#2E4A70"/>
+              <Setter Property="Foreground" Value="#ECEDEF"/>
+            </Style>
+            <Style Selector="ToggleButton.chip:checked:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+              <Setter Property="Background" Value="#223047"/>
+              <Setter Property="BorderBrush" Value="#3A5A86"/>
+              <Setter Property="Foreground" Value="#F2F3F5"/>
+            </Style>
+            <Style Selector="ToggleButton.chip:pressed /template/ ContentPresenter#PART_ContentPresenter">
+              <Setter Property="Background" Value="#1C2634"/>
+            </Style>
+
+            <!-- Dropdowns: filled, no outline -->
+            <Style Selector="ComboBox">
+              <Setter Property="Background" Value="#1D1F23"/>
+              <Setter Property="BorderThickness" Value="0"/>
+              <Setter Property="CornerRadius" Value="7"/>
+              <Setter Property="Foreground" Value="#DFE0E3"/>
+            </Style>
+            <Style Selector="ComboBox:pointerover /template/ Border#Background">
+              <Setter Property="Background" Value="#25282D"/>
+            </Style>
+            <Style Selector="ComboBox:pressed /template/ Border#Background">
+              <Setter Property="Background" Value="#2A2D33"/>
+            </Style>
+
+            <!-- Small outline button (Change / Reset) -->
+            <Style Selector="Button.ghost">
+              <Setter Property="Background" Value="Transparent"/>
+              <Setter Property="BorderBrush" Value="#2A2C31"/>
+              <Setter Property="BorderThickness" Value="1"/>
+              <Setter Property="CornerRadius" Value="6"/>
+              <Setter Property="Padding" Value="10,3"/>
+              <Setter Property="FontSize" Value="11"/>
+              <Setter Property="Foreground" Value="#9A9DA3"/>
+            </Style>
+            <Style Selector="Button.ghost:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+              <Setter Property="Background" Value="#1B1C1F"/>
+              <Setter Property="BorderBrush" Value="#3A3D44"/>
+              <Setter Property="Foreground" Value="#DFE0E3"/>
+            </Style>
+            <Style Selector="Button.ghost.recording /template/ ContentPresenter#PART_ContentPresenter">
+              <Setter Property="BorderBrush" Value="#3987E5"/>
+              <Setter Property="Foreground" Value="#ECEDEF"/>
+            </Style>
           </Grid.Styles>
 
           <!-- Nav rail: icon + label -->
@@ -252,15 +484,23 @@
                 <StackPanel Orientation="Horizontal" Spacing="11">
                   <Path Width="16" Height="16" Stretch="Uniform" StrokeThickness="1.4"
                         StrokeLineCap="Round" StrokeJoin="Round"
-                        Data="M5.2 8 A2.8 2.8 0 0 1 10.8 8 A2.8 2.8 0 0 1 5.2 8 M8 1.5 V3.2 M8 12.8 V14.5 M1.5 8 H3.2 M12.8 8 H14.5 M3.6 3.6 L4.8 4.8 M11.2 11.2 L12.4 12.4 M12.4 3.6 L11.2 4.8 M4.8 11.2 L3.6 12.4"/>
+                        Data="M10.325 4.317c.426 -1.756 2.924 -1.756 3.35 0a1.724 1.724 0 0 0 2.573 1.066c1.543 -.94 3.31 .826 2.37 2.37a1.724 1.724 0 0 0 1.065 2.572c1.756 .426 1.756 2.924 0 3.35a1.724 1.724 0 0 0 -1.066 2.573c.94 1.543 -.826 3.31 -2.37 2.37a1.724 1.724 0 0 0 -2.572 1.065c-.426 1.756 -2.924 1.756 -3.35 0a1.724 1.724 0 0 0 -2.573 -1.066c-1.543 .94 -3.31 -.826 -2.37 -2.37a1.724 1.724 0 0 0 -1.065 -2.572c-1.756 -.426 -1.756 -2.924 0 -3.35a1.724 1.724 0 0 0 1.066 -2.573c-.94 -1.543 .826 -3.31 2.37 -2.37c1 .608 2.296 .07 2.572 -1.065z M9 12a3 3 0 1 0 6 0a3 3 0 0 0 -6 0"/>
                   <TextBlock Text="General" VerticalAlignment="Center"/>
+                </StackPanel>
+              </RadioButton>
+              <RadioButton Classes="nav" Name="NavDisplay" GroupName="SettingsNav">
+                <StackPanel Orientation="Horizontal" Spacing="11">
+                  <Path Width="16" Height="16" Stretch="Uniform" StrokeThickness="1.4"
+                        StrokeLineCap="Round" StrokeJoin="Round"
+                        Data="M12 9a3 3 0 0 0 0 6v-6z M6 6h3.5l2.5 -2.5l2.5 2.5h3.5v3.5l2.5 2.5l-2.5 2.5v3.5h-3.5l-2.5 2.5l-2.5 -2.5h-3.5v-3.5l-2.5 -2.5l2.5 -2.5z"/>
+                  <TextBlock Text="Brightness" VerticalAlignment="Center"/>
                 </StackPanel>
               </RadioButton>
               <RadioButton Classes="nav" Name="NavOverlay" GroupName="SettingsNav">
                 <StackPanel Orientation="Horizontal" Spacing="11">
                   <Path Width="16" Height="16" Stretch="Uniform" StrokeThickness="1.4"
                         StrokeLineCap="Round" StrokeJoin="Round"
-                        Data="M2 4 H14 V11.5 H2 Z M8.6 5.7 H12.3 V7.3 H8.6 Z"/>
+                        Data="M10 4h8a2 2 0 0 1 2 2v8a2 2 0 0 1 -2 2h-8a2 2 0 0 1 -2 -2v-8a2 2 0 0 1 2 -2z M6 8h8a2 2 0 0 1 2 2v8a2 2 0 0 1 -2 2h-8a2 2 0 0 1 -2 -2v-8a2 2 0 0 1 2 -2z"/>
                   <TextBlock Text="Overlay" VerticalAlignment="Center"/>
                 </StackPanel>
               </RadioButton>
@@ -268,8 +508,16 @@
                 <StackPanel Orientation="Horizontal" Spacing="11">
                   <Path Width="16" Height="16" Stretch="Uniform" StrokeThickness="1.4"
                         StrokeLineCap="Round" StrokeJoin="Round"
-                        Data="M4 2.5 V13.5 M12 2.5 V13.5 M2.3 5.5 H5.7 M10.3 10 H13.7"/>
-                  <TextBlock Text="Appearance" VerticalAlignment="Center"/>
+                        Data="M12 21a9 9 0 0 1 0 -18c4.97 0 9 3.582 9 8c0 1.06 -.474 2.078 -1.318 2.828c-.844 .75 -1.989 1.172 -3.182 1.172h-2.5a2 2 0 0 0 -1 3.75a1.3 1.3 0 0 1 -1 2.25 M7.5 10.5a1 1 0 1 0 2 0a1 1 0 1 0 -2 0 M11.5 7.5a1 1 0 1 0 2 0a1 1 0 1 0 -2 0 M15.5 10.5a1 1 0 1 0 2 0a1 1 0 1 0 -2 0"/>
+                  <TextBlock Text="Overlay style" VerticalAlignment="Center"/>
+                </StackPanel>
+              </RadioButton>
+              <RadioButton Classes="nav" Name="NavShortcuts" GroupName="SettingsNav">
+                <StackPanel Orientation="Horizontal" Spacing="11">
+                  <Path Width="16" Height="16" Stretch="Uniform" StrokeThickness="1.4"
+                        StrokeLineCap="Round" StrokeJoin="Round"
+                        Data="M7 9a2 2 0 1 1 2 -2v10a2 2 0 1 1 -2 -2h10a2 2 0 1 1 -2 2v-10a2 2 0 1 1 2 2h-10"/>
+                  <TextBlock Text="Shortcuts" VerticalAlignment="Center"/>
                 </StackPanel>
               </RadioButton>
             </StackPanel>
@@ -277,222 +525,296 @@
 
           <!-- Content pane — one page visible at a time -->
           <ScrollViewer Grid.Column="1" VerticalScrollBarVisibility="Auto"
-                        HorizontalScrollBarVisibility="Disabled" Padding="26,20">
+                        HorizontalScrollBarVisibility="Disabled" Padding="22,16">
             <Panel>
 
-              <!-- GENERAL -->
-              <StackPanel Name="PageGeneral" Spacing="22">
-                <StackPanel Spacing="11">
-                  <TextBlock Text="WHEN I CLOSE THE WINDOW" FontSize="10" FontWeight="SemiBold"
-                             LetterSpacing="1.3" Foreground="#6E7176"/>
-                  <StackPanel Spacing="10">
-                    <RadioButton Name="SettingTrayRadio" GroupName="CloseBehavior"
-                                 Foreground="#DFE0E3" FontSize="13" Content="Minimize to tray"/>
-                    <RadioButton Name="SettingExitRadio" GroupName="CloseBehavior"
-                                 Foreground="#DFE0E3" FontSize="13" Content="Close completely"/>
-                    <RadioButton Name="SettingAskRadio" GroupName="CloseBehavior"
-                                 Foreground="#DFE0E3" FontSize="13" Content="Ask every time"/>
+              <!-- GENERAL — sized to fit the fixed window without scrolling -->
+              <StackPanel Name="PageGeneral" Spacing="12">
+                <TextBlock Classes="section" Text="WINDOW"/>
+                <Border Classes="card">
+                  <StackPanel>
+                    <Grid Classes="row" ColumnDefinitions="*,Auto">
+                      <StackPanel Grid.Column="0" VerticalAlignment="Center">
+                        <TextBlock Classes="rowTitle" Text="When I close the window"/>
+                        <TextBlock Classes="rowSub" Text="Tray keeps the overlay and shortcuts running"/>
+                      </StackPanel>
+                      <!-- Visual order Tray / Close / Ask; code maps it to CloseBehavior -->
+                      <ListBox Grid.Column="1" Name="SettingCloseBehavior" Classes="seg" VerticalAlignment="Center">
+                        <ListBoxItem Content="Tray"/>
+                        <ListBoxItem Content="Close"/>
+                        <ListBoxItem Content="Ask"/>
+                      </ListBox>
+                    </Grid>
+                    <Border Classes="divider"/>
+                    <Grid Classes="row" ColumnDefinitions="*,Auto">
+                      <StackPanel Grid.Column="0" VerticalAlignment="Center">
+                        <TextBlock Classes="rowTitle" Text="Start with Windows"/>
+                        <TextBlock Classes="rowSub" Text="Launch automatically at logon — no UAC prompt"/>
+                      </StackPanel>
+                      <ToggleSwitch Grid.Column="1" Name="SettingStartup"
+                                    OnContent="" OffContent="" VerticalAlignment="Center" Margin="0,-6"/>
+                    </Grid>
                   </StackPanel>
-                </StackPanel>
-                <StackPanel Spacing="11">
-                  <TextBlock Text="STARTUP" FontSize="10" FontWeight="SemiBold"
-                             LetterSpacing="1.3" Foreground="#6E7176"/>
-                  <Grid ColumnDefinitions="*,Auto">
-                    <StackPanel Grid.Column="0">
-                      <TextBlock Text="Start with Windows" FontSize="13" Foreground="#DFE0E3"/>
-                      <TextBlock Text="Launch automatically at logon — no UAC prompt"
-                                 FontSize="11" Foreground="#6E7176" Margin="0,2,0,0"/>
-                    </StackPanel>
-                    <ToggleSwitch Grid.Column="1" Name="SettingStartup"
-                                  OnContent="" OffContent="" VerticalAlignment="Center" Margin="0,-6"/>
-                  </Grid>
-                </StackPanel>
-                <StackPanel Spacing="11">
-                  <TextBlock Text="PERFORMANCE" FontSize="10" FontWeight="SemiBold"
-                             LetterSpacing="1.3" Foreground="#6E7176"/>
-                  <Grid ColumnDefinitions="*,Auto">
-                    <StackPanel Grid.Column="0">
-                      <TextBlock Text="Potato mode" FontSize="13" Foreground="#DFE0E3"/>
-                      <TextBlock Text="Drop animations &amp; effects to save CPU/RAM"
-                                 FontSize="11" Foreground="#6E7176" Margin="0,2,0,0"/>
-                    </StackPanel>
-                    <ToggleSwitch Grid.Column="1" Name="SettingPotato"
-                                  OnContent="" OffContent="" VerticalAlignment="Center" Margin="0,-6"/>
-                  </Grid>
-                  <Grid ColumnDefinitions="*,Auto">
-                    <TextBlock Grid.Column="0" Text="Monotone theme" FontSize="13"
-                               Foreground="#DFE0E3" VerticalAlignment="Center"
-                               ToolTip.Tip="Single-tone theme — no accent colors"/>
-                    <ToggleSwitch Grid.Column="1" Name="SettingMonotone"
-                                  OnContent="" OffContent="" VerticalAlignment="Center" Margin="0,-6"/>
-                  </Grid>
+                </Border>
+
+                <TextBlock Classes="section" Text="LOOK AND PERFORMANCE" Margin="0,4,0,0"/>
+                <Border Classes="card">
+                  <StackPanel>
+                    <Grid Classes="row" ColumnDefinitions="*,Auto">
+                      <StackPanel Grid.Column="0" VerticalAlignment="Center">
+                        <TextBlock Classes="rowTitle" Text="Potato mode"/>
+                        <TextBlock Classes="rowSub" Text="Drop animations and effects to save CPU and RAM"/>
+                      </StackPanel>
+                      <ToggleSwitch Grid.Column="1" Name="SettingPotato"
+                                    OnContent="" OffContent="" VerticalAlignment="Center" Margin="0,-6"/>
+                    </Grid>
+                    <Border Classes="divider"/>
+                    <Grid Classes="row" ColumnDefinitions="*,Auto">
+                      <StackPanel Grid.Column="0" VerticalAlignment="Center">
+                        <TextBlock Classes="rowTitle" Text="Monotone theme"/>
+                        <TextBlock Classes="rowSub" Text="Single-tone look, no accent colors"/>
+                      </StackPanel>
+                      <ToggleSwitch Grid.Column="1" Name="SettingMonotone"
+                                    OnContent="" OffContent="" VerticalAlignment="Center" Margin="0,-6"/>
+                    </Grid>
+                    <Border Classes="divider"/>
+                    <Grid Classes="row" ColumnDefinitions="*,Auto">
+                      <StackPanel Grid.Column="0" VerticalAlignment="Center">
+                        <TextBlock Classes="rowTitle" Text="Temperature unit"/>
+                        <TextBlock Classes="rowSub" Text="Dashboard and overlay"/>
+                      </StackPanel>
+                      <!-- Item order mirrors the TemperatureUnit enum -->
+                      <ListBox Grid.Column="1" Name="SettingTempUnit" Classes="seg" VerticalAlignment="Center">
+                        <ListBoxItem Content="°C"/>
+                        <ListBoxItem Content="°F"/>
+                      </ListBox>
+                    </Grid>
+                  </StackPanel>
+                </Border>
+              </StackPanel>
+
+              <!-- DISPLAY — hardware brightness/contrast per monitor (DDC/CI, WMI for laptops) -->
+              <StackPanel Name="PageDisplay" Spacing="14" IsVisible="False">
+                <Grid ColumnDefinitions="*,Auto">
+                  <StackPanel Spacing="6">
+                    <TextBlock Text="BRIGHTNESS AND CONTRAST" FontSize="10" FontWeight="SemiBold"
+                               LetterSpacing="1.3" Foreground="#6E7176"/>
+                    <TextBlock Text="Changes the monitor's own backlight and contrast (DDC/CI)."
+                               FontSize="11" Foreground="#9A9DA3" TextWrapping="Wrap"/>
+                  </StackPanel>
+                  <CheckBox Grid.Column="1" Name="SettingLinkDisplays" Content="Link all"
+                            FontSize="12" Foreground="#9A9DA3" VerticalAlignment="Center"/>
+                </Grid>
+                <TextBlock Name="DisplayStatusText" Text="Detecting displays…"
+                           FontSize="11" Foreground="#6E7176" TextWrapping="Wrap"/>
+                <StackPanel Name="DisplayCardsPanel" Spacing="10"/>
+                <StackPanel Orientation="Horizontal" Spacing="8">
+                  <StackPanel.Styles>
+                    <Style Selector="Button.preset">
+                      <Setter Property="Background" Value="#1A1B1E"/>
+                      <Setter Property="BorderBrush" Value="#26272B"/>
+                      <Setter Property="BorderThickness" Value="1"/>
+                      <Setter Property="CornerRadius" Value="6"/>
+                      <Setter Property="Padding" Value="10,4"/>
+                      <Setter Property="FontSize" Value="11"/>
+                      <Setter Property="Foreground" Value="#DFE0E3"/>
+                    </Style>
+                    <Style Selector="Button.preset:pointerover /template/ ContentPresenter">
+                      <Setter Property="Background" Value="#24262A"/>
+                    </Style>
+                  </StackPanel.Styles>
+                  <Button Classes="preset" Name="DisplayDayPreset" Content="☀  Day 80 / 60"
+                          ToolTip.Tip="Brightness 80, contrast 60 on every display"/>
+                  <Button Classes="preset" Name="DisplayNightPreset" Content="☾  Night 25 / 45"
+                          ToolTip.Tip="Brightness 25, contrast 45 on every display"/>
+                  <Button Classes="preset" Name="DisplayRedetect" Content="⟳  Re-detect"
+                          ToolTip.Tip="Scan again after plugging in a monitor"/>
                 </StackPanel>
               </StackPanel>
 
               <!-- OVERLAY -->
-              <StackPanel Name="PageOverlay" Spacing="22" IsVisible="False">
-                <StackPanel Spacing="11">
-                  <TextBlock Text="DESKTOP OVERLAY" FontSize="10" FontWeight="SemiBold"
-                             LetterSpacing="1.3" Foreground="#6E7176"/>
-                  <Grid ColumnDefinitions="*,Auto">
-                    <StackPanel Grid.Column="0" Orientation="Horizontal" Spacing="8"
-                                VerticalAlignment="Center">
-                      <TextBlock Text="Show overlay" FontSize="13" Foreground="#DFE0E3"
-                                 VerticalAlignment="Center"/>
-                      <Border Background="#1F2023" CornerRadius="4" Padding="5,1" VerticalAlignment="Center"
-                              ToolTip.Tip="Global shortcut — toggles the overlay even while a game is focused">
-                        <TextBlock Text="Alt+M" FontSize="9" FontWeight="SemiBold"
-                                   LetterSpacing="0.5" Foreground="#9A9DA3"/>
-                      </Border>
-                    </StackPanel>
-                    <ToggleSwitch Grid.Column="1" Name="SettingOverlayCheck"
-                                  OnContent="" OffContent="" VerticalAlignment="Center" Margin="0,-6"/>
-                  </Grid>
-                  <Grid ColumnDefinitions="*,Auto">
-                    <TextBlock Grid.Column="0" Text="Show temperatures" FontSize="13"
-                               Foreground="#DFE0E3" VerticalAlignment="Center"/>
-                    <ToggleSwitch Grid.Column="1" Name="SettingShowTemps"
-                                  OnContent="" OffContent="" VerticalAlignment="Center" Margin="0,-6"/>
-                  </Grid>
-                  <Grid ColumnDefinitions="*,Auto">
-                    <TextBlock Grid.Column="0" Text="Icons instead of text" FontSize="13"
-                               Foreground="#DFE0E3" VerticalAlignment="Center"/>
-                    <ToggleSwitch Grid.Column="1" Name="SettingOverlayIcons"
-                                  OnContent="" OffContent="" VerticalAlignment="Center" Margin="0,-6"/>
-                  </Grid>
-                </StackPanel>
-                <StackPanel Spacing="11">
-                  <TextBlock Text="METRICS SHOWN" FontSize="10" FontWeight="SemiBold"
-                             LetterSpacing="1.3" Foreground="#6E7176"/>
-                  <StackPanel Orientation="Horizontal" Spacing="16">
-                    <CheckBox Name="SettingShowFps" Content="FPS" Foreground="#DFE0E3" FontSize="12.5"
-                              ToolTip.Tip="Frame rate of the foreground game (uses a bit of CPU while enabled)"/>
-                    <CheckBox Name="SettingShowCpu" Content="CPU" Foreground="#DFE0E3" FontSize="12.5"/>
-                    <CheckBox Name="SettingShowGpu" Content="GPU" Foreground="#DFE0E3" FontSize="12.5"/>
-                    <CheckBox Name="SettingShowRam" Content="RAM" Foreground="#DFE0E3" FontSize="12.5"/>
-                    <CheckBox Name="SettingShowDisk" Content="Disk" Foreground="#DFE0E3" FontSize="12.5"/>
+              <StackPanel Name="PageOverlay" Spacing="12" IsVisible="False">
+                <!-- Live preview: the same OverlayPill control the real overlay uses -->
+                <Border Background="#0A0A0B" BorderBrush="#232428" BorderThickness="1"
+                        CornerRadius="12" MinHeight="62" Padding="10">
+                  <Panel>
+                    <TextBlock Text="PREVIEW" Classes="section" HorizontalAlignment="Left" VerticalAlignment="Top"/>
+                    <views:OverlayPill Name="OverlayPreview" HorizontalAlignment="Center" VerticalAlignment="Center"
+                                       Margin="0,10,0,0"/>
+                  </Panel>
+                </Border>
+
+                <Border Classes="card">
+                  <StackPanel>
+                    <Grid Classes="row" ColumnDefinitions="*,Auto">
+                      <StackPanel Grid.Column="0" VerticalAlignment="Center">
+                        <StackPanel Orientation="Horizontal" Spacing="8">
+                          <TextBlock Classes="rowTitle" Text="Show overlay"/>
+                          <Border Name="OverlayHotkeyBadge" Classes="kbd" VerticalAlignment="Center"
+                                  ToolTip.Tip="Global shortcut — change it in Shortcuts">
+                            <TextBlock Name="OverlayHotkeyText" Text="Alt+M" FontSize="10"/>
+                          </Border>
+                        </StackPanel>
+                        <TextBlock Classes="rowSub" Text="Click-through stats pill on top of games"/>
+                      </StackPanel>
+                      <ToggleSwitch Grid.Column="1" Name="SettingOverlayCheck"
+                                    OnContent="" OffContent="" VerticalAlignment="Center" Margin="0,-6"/>
+                    </Grid>
+                    <Border Classes="divider"/>
+                    <Grid Classes="row" ColumnDefinitions="*,Auto">
+                      <StackPanel Grid.Column="0" VerticalAlignment="Center">
+                        <TextBlock Classes="rowTitle" Text="Show temperatures"/>
+                        <TextBlock Classes="rowSub" Text="Adds a temperature next to CPU, GPU and disk"/>
+                      </StackPanel>
+                      <ToggleSwitch Grid.Column="1" Name="SettingShowTemps"
+                                    OnContent="" OffContent="" VerticalAlignment="Center" Margin="0,-6"/>
+                    </Grid>
+                    <Border Classes="divider"/>
+                    <Grid Classes="row" ColumnDefinitions="*,Auto">
+                      <TextBlock Grid.Column="0" Classes="rowTitle" Text="Icons instead of labels"/>
+                      <ToggleSwitch Grid.Column="1" Name="SettingOverlayIcons"
+                                    OnContent="" OffContent="" VerticalAlignment="Center" Margin="0,-6"/>
+                    </Grid>
+                  </StackPanel>
+                </Border>
+
+                <StackPanel Spacing="8">
+                  <TextBlock Classes="section" Text="METRICS"/>
+                  <StackPanel Orientation="Horizontal" Spacing="6">
+                    <ToggleButton Classes="chip" Name="SettingShowFps" Content="FPS"
+                                  ToolTip.Tip="Frame rate of the foreground game (uses a bit of CPU while enabled)"/>
+                    <ToggleButton Classes="chip" Name="SettingShowCpu" Content="CPU"/>
+                    <ToggleButton Classes="chip" Name="SettingShowGpu" Content="GPU"/>
+                    <ToggleButton Classes="chip" Name="SettingShowRam" Content="RAM"/>
+                    <ToggleButton Classes="chip" Name="SettingShowDisk" Content="Disk"/>
                   </StackPanel>
                 </StackPanel>
-                <StackPanel Spacing="11">
-                  <TextBlock Text="DISPLAY" FontSize="10" FontWeight="SemiBold"
-                             LetterSpacing="1.3" Foreground="#6E7176"/>
-                  <Grid Name="OverlayMonitorRow" ColumnDefinitions="Auto,*" IsVisible="False">
-                    <TextBlock Grid.Column="0" Text="Monitor" FontSize="13" Foreground="#DFE0E3"
-                               VerticalAlignment="Center" Margin="0,0,10,0"
-                               ToolTip.Tip="Which display the overlay docks to"/>
+
+                <Border Classes="card" Name="OverlayMonitorRow" IsVisible="False">
+                  <Grid Classes="row" ColumnDefinitions="*,Auto" MinHeight="40">
+                    <StackPanel Grid.Column="0" VerticalAlignment="Center">
+                      <TextBlock Classes="rowTitle" Text="Monitor"/>
+                      <TextBlock Classes="rowSub" Text="Which display the overlay docks to"/>
+                    </StackPanel>
                     <ComboBox Grid.Column="1" Name="SettingOverlayMonitor" FontSize="12"
-                              HorizontalAlignment="Stretch"/>
+                              Width="250" VerticalAlignment="Center"/>
                   </Grid>
-                </StackPanel>
+                </Border>
               </StackPanel>
 
               <!-- APPEARANCE -->
-              <StackPanel Name="PageAppearance" Spacing="20" IsVisible="False">
-                <StackPanel Spacing="11">
-                  <TextBlock Text="LAYOUT" FontSize="10" FontWeight="SemiBold"
-                             LetterSpacing="1.3" Foreground="#6E7176"/>
-                  <Grid ColumnDefinitions="*,14,*">
-                    <StackPanel Grid.Column="0" Spacing="5">
-                      <TextBlock Text="Position" FontSize="11" Foreground="#9A9DA3"/>
-                      <ComboBox Name="SettingOverlayPos" FontSize="12" HorizontalAlignment="Stretch">
-                        <ComboBoxItem Content="Top right"/>
-                        <ComboBoxItem Content="Top center"/>
-                        <ComboBoxItem Content="Top left"/>
-                        <ComboBoxItem Content="Bottom right"/>
-                        <ComboBoxItem Content="Bottom center"/>
-                        <ComboBoxItem Content="Bottom left"/>
+              <StackPanel Name="PageAppearance" Spacing="10" IsVisible="False">
+                <Border Classes="card">
+                  <StackPanel>
+                    <Grid Classes="row" ColumnDefinitions="*,Auto">
+                      <StackPanel Grid.Column="0" VerticalAlignment="Center">
+                        <TextBlock Classes="rowTitle" Text="Position"/>
+                        <TextBlock Classes="rowSub" Text="Where the overlay docks on the screen"/>
+                      </StackPanel>
+                      <!-- Visual order (row by row, left to right); code maps it to OverlayPosition -->
+                      <ListBox Grid.Column="1" Name="SettingOverlayPos" Classes="posgrid" VerticalAlignment="Center"
+                               Margin="0,3">
+                        <ListBoxItem ToolTip.Tip="Top left"><Border/></ListBoxItem>
+                        <ListBoxItem ToolTip.Tip="Top center"><Border/></ListBoxItem>
+                        <ListBoxItem ToolTip.Tip="Top right"><Border/></ListBoxItem>
+                        <ListBoxItem ToolTip.Tip="Bottom left"><Border/></ListBoxItem>
+                        <ListBoxItem ToolTip.Tip="Bottom center"><Border/></ListBoxItem>
+                        <ListBoxItem ToolTip.Tip="Bottom right"><Border/></ListBoxItem>
+                      </ListBox>
+                    </Grid>
+                    <Border Classes="divider"/>
+                    <Grid Classes="row" ColumnDefinitions="*,Auto">
+                      <TextBlock Grid.Column="0" Classes="rowTitle" Text="Size"/>
+                      <!-- Item orders below mirror the OverlaySize / OverlayCorner / OverlayBackground enums -->
+                      <ListBox Grid.Column="1" Name="SettingOverlaySize" Classes="seg" VerticalAlignment="Center">
+                        <ListBoxItem Content="Small"/>
+                        <ListBoxItem Content="Medium"/>
+                        <ListBoxItem Content="Large"/>
+                      </ListBox>
+                    </Grid>
+                    <Border Classes="divider"/>
+                    <Grid Classes="row" ColumnDefinitions="*,Auto">
+                      <TextBlock Grid.Column="0" Classes="rowTitle" Text="Shape"/>
+                      <ListBox Grid.Column="1" Name="SettingCorner" Classes="seg" VerticalAlignment="Center">
+                        <ListBoxItem Content="Pill"/>
+                        <ListBoxItem Content="Rounded"/>
+                        <ListBoxItem Content="Square"/>
+                      </ListBox>
+                    </Grid>
+                    <Border Classes="divider"/>
+                    <Grid Classes="row" ColumnDefinitions="*,Auto">
+                      <TextBlock Grid.Column="0" Classes="rowTitle" Text="Background"/>
+                      <ListBox Grid.Column="1" Name="SettingOverlayBg" Classes="swatches" VerticalAlignment="Center">
+                        <ListBoxItem ToolTip.Tip="Dark"><Ellipse Fill="#0D0D0F"/></ListBoxItem>
+                        <ListBoxItem ToolTip.Tip="Black"><Ellipse Fill="#000000"/></ListBoxItem>
+                        <ListBoxItem ToolTip.Tip="Slate"><Ellipse Fill="#1B2430"/></ListBoxItem>
+                        <ListBoxItem ToolTip.Tip="Invisible — text only">
+                          <Ellipse Fill="Transparent" StrokeDashArray="2,2" Stroke="#6E7176"/>
+                        </ListBoxItem>
+                      </ListBox>
+                    </Grid>
+                    <Border Classes="divider"/>
+                    <Grid Classes="row" ColumnDefinitions="*,Auto">
+                      <TextBlock Grid.Column="0" Classes="rowTitle" Text="Font"/>
+                      <ComboBox Grid.Column="1" Name="SettingOverlayFont" FontSize="12" Width="180"
+                                VerticalAlignment="Center">
+                        <ComboBoxItem Content="Inter" FontFamily="Inter"/>
+                        <ComboBoxItem Content="Segoe UI" FontFamily="Segoe UI"/>
+                        <ComboBoxItem Content="Consolas" FontFamily="Consolas"/>
+                        <ComboBoxItem Content="Bahnschrift" FontFamily="Bahnschrift"/>
+                        <ComboBoxItem Content="Arial" FontFamily="Arial"/>
+                        <ComboBoxItem Content="Cascadia Mono" FontFamily="Cascadia Mono, Consolas"/>
+                        <ComboBoxItem Content="Verdana" FontFamily="Verdana"/>
+                        <ComboBoxItem Content="Tahoma" FontFamily="Tahoma"/>
                       </ComboBox>
-                    </StackPanel>
-                    <StackPanel Grid.Column="2" Spacing="5">
-                      <TextBlock Text="Size" FontSize="11" Foreground="#9A9DA3"/>
-                      <ComboBox Name="SettingOverlaySize" FontSize="12" HorizontalAlignment="Stretch">
-                        <ComboBoxItem Content="Small"/>
-                        <ComboBoxItem Content="Medium"/>
-                        <ComboBoxItem Content="Large"/>
-                      </ComboBox>
-                    </StackPanel>
-                  </Grid>
-                  <Grid ColumnDefinitions="*,14,*">
-                    <StackPanel Grid.Column="0" Spacing="4">
-                      <Grid ColumnDefinitions="*,Auto">
-                        <TextBlock Grid.Column="0" Text="Top gap" FontSize="11" Foreground="#9A9DA3"
-                                   ToolTip.Tip="Pixels from the top/bottom edge the overlay docks to"/>
-                        <TextBlock Grid.Column="1" Name="SettingOffsetYValue" Text="16"
-                                   FontSize="12" FontWeight="SemiBold" Foreground="#ECEDEF"/>
-                      </Grid>
-                      <Slider Name="SettingOffsetY" Minimum="0" Maximum="600"
-                              TickFrequency="2" IsSnapToTickEnabled="True"/>
-                    </StackPanel>
-                    <StackPanel Grid.Column="2" Spacing="4">
-                      <Grid ColumnDefinitions="*,Auto">
-                        <TextBlock Grid.Column="0" Text="Side gap" FontSize="11" Foreground="#9A9DA3"
-                                   ToolTip.Tip="Pixels from the left/right edge; not used for center positions"/>
-                        <TextBlock Grid.Column="1" Name="SettingOffsetXValue" Text="16"
-                                   FontSize="12" FontWeight="SemiBold" Foreground="#ECEDEF"/>
-                      </Grid>
-                      <Slider Name="SettingOffsetX" Minimum="0" Maximum="600"
-                              TickFrequency="2" IsSnapToTickEnabled="True"/>
-                    </StackPanel>
-                  </Grid>
-                </StackPanel>
-                <StackPanel Spacing="11">
-                  <TextBlock Text="STYLE" FontSize="10" FontWeight="SemiBold"
-                             LetterSpacing="1.3" Foreground="#6E7176"/>
-                  <Grid ColumnDefinitions="*,14,*">
-                    <StackPanel Grid.Column="0" Spacing="5">
-                      <TextBlock Text="Background" FontSize="11" Foreground="#9A9DA3"/>
-                      <ComboBox Name="SettingOverlayBg" FontSize="12" HorizontalAlignment="Stretch">
-                        <ComboBoxItem Content="Dark"/>
-                        <ComboBoxItem Content="Black"/>
-                        <ComboBoxItem Content="Slate"/>
-                        <ComboBoxItem Content="Invisible"/>
-                      </ComboBox>
-                    </StackPanel>
-                    <StackPanel Grid.Column="2" Spacing="5">
-                      <TextBlock Text="Shape" FontSize="11" Foreground="#9A9DA3"/>
-                      <ComboBox Name="SettingCorner" FontSize="12" HorizontalAlignment="Stretch">
-                        <ComboBoxItem Content="Pill"/>
-                        <ComboBoxItem Content="Rounded"/>
-                        <ComboBoxItem Content="Rectangle"/>
-                      </ComboBox>
-                    </StackPanel>
-                  </Grid>
-                  <StackPanel Spacing="5">
-                    <TextBlock Text="Font" FontSize="11" Foreground="#9A9DA3"/>
-                    <ComboBox Name="SettingOverlayFont" FontSize="12" HorizontalAlignment="Stretch">
-                      <ComboBoxItem Content="Inter" FontFamily="Inter"/>
-                      <ComboBoxItem Content="Segoe UI" FontFamily="Segoe UI"/>
-                      <ComboBoxItem Content="Consolas" FontFamily="Consolas"/>
-                      <ComboBoxItem Content="Bahnschrift" FontFamily="Bahnschrift"/>
-                      <ComboBoxItem Content="Arial" FontFamily="Arial"/>
-                      <ComboBoxItem Content="Cascadia Mono" FontFamily="Cascadia Mono, Consolas"/>
-                      <ComboBoxItem Content="Verdana" FontFamily="Verdana"/>
-                      <ComboBoxItem Content="Tahoma" FontFamily="Tahoma"/>
-                    </ComboBox>
+                    </Grid>
                   </StackPanel>
-                  <Grid ColumnDefinitions="*,14,*">
-                    <StackPanel Grid.Column="0" Spacing="4">
-                      <Grid ColumnDefinitions="*,Auto">
-                        <TextBlock Grid.Column="0" Text="Font size" FontSize="11" Foreground="#9A9DA3"/>
-                        <TextBlock Grid.Column="1" Name="SettingFontSizeValue" Text="10.5"
-                                   FontSize="12" FontWeight="SemiBold" Foreground="#ECEDEF"/>
-                      </Grid>
-                      <Slider Name="SettingFontSize" Minimum="8" Maximum="20"
-                              TickFrequency="0.5" IsSnapToTickEnabled="True"/>
-                    </StackPanel>
-                    <StackPanel Grid.Column="2" Spacing="4">
-                      <Grid ColumnDefinitions="*,Auto">
-                        <TextBlock Grid.Column="0" Text="Opacity" FontSize="11" Foreground="#9A9DA3"/>
-                        <TextBlock Grid.Column="1" Name="SettingOpacityValue" Text="90%"
-                                   FontSize="12" FontWeight="SemiBold" Foreground="#ECEDEF"/>
-                      </Grid>
-                      <Slider Name="SettingOpacity" Minimum="0" Maximum="100"
-                              TickFrequency="5" IsSnapToTickEnabled="True"/>
-                    </StackPanel>
+                </Border>
+
+                <Border Classes="card" Padding="14,4">
+                  <Grid ColumnDefinitions="92,*,44" RowDefinitions="30,30,30,30">
+                    <TextBlock Grid.Row="0" Classes="rowTitle" Text="Font size"/>
+                    <Slider Grid.Row="0" Grid.Column="1" Name="SettingFontSize" Minimum="8" Maximum="20"
+                            TickFrequency="0.5" IsSnapToTickEnabled="True" VerticalAlignment="Center"/>
+                    <TextBlock Grid.Row="0" Grid.Column="2" Name="SettingFontSizeValue" Classes="readout" Text="10.5"/>
+
+                    <TextBlock Grid.Row="1" Classes="rowTitle" Text="Opacity"/>
+                    <Slider Grid.Row="1" Grid.Column="1" Name="SettingOpacity" Minimum="0" Maximum="100"
+                            TickFrequency="5" IsSnapToTickEnabled="True" VerticalAlignment="Center"/>
+                    <TextBlock Grid.Row="1" Grid.Column="2" Name="SettingOpacityValue" Classes="readout" Text="90%"/>
+
+                    <TextBlock Grid.Row="2" Classes="rowTitle" Text="Top gap"
+                               ToolTip.Tip="Pixels from the top/bottom edge the overlay docks to"/>
+                    <Slider Grid.Row="2" Grid.Column="1" Name="SettingOffsetY" Minimum="0" Maximum="600"
+                            TickFrequency="2" IsSnapToTickEnabled="True" VerticalAlignment="Center"/>
+                    <TextBlock Grid.Row="2" Grid.Column="2" Name="SettingOffsetYValue" Classes="readout" Text="16"/>
+
+                    <TextBlock Grid.Row="3" Classes="rowTitle" Text="Side gap"
+                               ToolTip.Tip="Pixels from the left/right edge; not used for center positions"/>
+                    <Slider Grid.Row="3" Grid.Column="1" Name="SettingOffsetX" Minimum="0" Maximum="600"
+                            TickFrequency="2" IsSnapToTickEnabled="True" VerticalAlignment="Center"/>
+                    <TextBlock Grid.Row="3" Grid.Column="2" Name="SettingOffsetXValue" Classes="readout" Text="16"/>
                   </Grid>
-                </StackPanel>
+                </Border>
               </StackPanel>
 
+              <!-- SHORTCUTS — global, user-rebindable (rows built in code) -->
+              <StackPanel Name="PageShortcuts" Spacing="12" IsVisible="False">
+                <Grid ColumnDefinitions="*,Auto">
+                  <StackPanel Spacing="6" VerticalAlignment="Center">
+                    <TextBlock Classes="section" Text="SHORTCUTS"/>
+                    <TextBlock Text="Work from anywhere, even while a game is focused."
+                               FontSize="11" Foreground="#9A9DA3"/>
+                  </StackPanel>
+                  <Button Grid.Column="1" Classes="ghost" Name="ShortcutsReset" Content="Reset to defaults"
+                          VerticalAlignment="Center"/>
+                </Grid>
+                <Border Classes="card">
+                  <StackPanel Name="ShortcutRows"/>
+                </Border>
+                <TextBlock Name="ShortcutHint" FontSize="11" Foreground="#6E7176" TextWrapping="Wrap"
+                           Text="Click Change, then press the new keys. Esc cancels, Backspace turns it off."/>
+              </StackPanel>
             </Panel>
           </ScrollViewer>
         </Grid>

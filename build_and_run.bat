@@ -21,5 +21,20 @@ if errorlevel 1 (
 )
 
 echo.
-echo Build OK. Launching as Administrator (required for hardware sensors)...
-powershell -Command "Start-Process 'src\PCStatsMonitor.App\bin\x64\Release\net10.0-windows\PCStatsMonitor.exe' -Verb RunAs"
+echo Build OK. Launching the app...
+set "APP=src\PCStatsMonitor.App\bin\x64\Release\net10.0-windows\PCStatsMonitor.exe"
+if not exist "%APP%" (
+    echo ERROR: Built app not found: %APP%
+    pause
+    exit /b 1
+)
+
+whoami /groups | findstr /I "Administrators" >nul
+if errorlevel 1 (
+    echo ERROR: This app needs Administrator rights to access hardware sensors and brightness controls.
+    echo Right-click this script and choose 'Run as administrator', or run the exe elevated.
+    pause
+    exit /b 1
+)
+
+start "" "%APP%"

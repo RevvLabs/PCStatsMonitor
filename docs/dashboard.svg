@@ -3,13 +3,16 @@
 <defs></defs>
 <rect x="1" y="1" width="1198" height="798" rx="16" fill="#0F0F10" stroke="#2A2C31" stroke-width="2"/>
 <text x="40" y="62" font-size="23" fill="#ECEDEF" font-weight="700" text-anchor="start" letter-spacing="3">PC STATS<tspan font-weight="300" fill="#8B8F96" dx="12">MONITOR</tspan></text>
+<rect x="352" y="38" width="244" height="32" rx="9" fill="#1A1B1E" stroke="#26272B" stroke-width="2"/>
+<text x="365" y="59" font-size="15" fill="#9A9DA3" font-weight="400" text-anchor="start">Gigabyte B860M EAGLE WIFI6</text>
 <circle class="pulse" cx="1092" cy="54" r="6" fill="#2FBF71"/>
-<text x="1108" y="61" font-size="17" fill="#8B8F96" font-weight="600" text-anchor="start" letter-spacing="2">LIVE</text>
+<text x="1108" y="61" font-size="18" fill="#2FBF71" font-weight="500" text-anchor="start">Live</text>
 <path d="M1 96H1199" stroke="#232428" stroke-width="2"/>
 <rect x="28" y="124" width="562" height="314" rx="22" fill="#17181A" stroke="#232428" stroke-width="2"/>
 <circle cx="62" cy="162" r="7" fill="#3987E5"/>
 <text x="82" y="169" font-size="20" fill="#ECEDEF" font-weight="700" text-anchor="start" letter-spacing="0.5">CPU</text>
-<text x="560" y="168" font-size="15" fill="#8B8F96" font-weight="400" text-anchor="end">Intel Core Ultra 5 225F</text>
+<rect x="341" y="148" width="219" height="29" rx="9" fill="#1D1F23" stroke="#2C2E33" stroke-width="2"/>
+<text x="354" y="168" font-size="15" fill="#ECEDEF" font-weight="500" text-anchor="start">Intel Core Ultra 5 225F</text>
 <g transform="translate(154 302)" fill="none"><circle r="82" stroke="#3987E5" stroke-opacity=".12" stroke-width="12"/><g transform="rotate(-90)" stroke="#3987E5" stroke-linecap="round"><circle class="a1" r="82" stroke-opacity=".2" stroke-width="21.0"/><circle class="a1" r="82" stroke-width="12"/></g><g class="h2"><circle cy="-82" r="4.1" fill="#ECEDEF"/></g></g>
 <text x="154" y="309" font-size="38" fill="#ECEDEF" font-weight="600" text-anchor="middle" class="s s0">7%</text>
 <text x="154" y="309" font-size="38" fill="#ECEDEF" font-weight="600" text-anchor="middle" class="s s1">38%</text>
@@ -47,7 +50,8 @@
 <rect x="610" y="124" width="562" height="314" rx="22" fill="#17181A" stroke="#232428" stroke-width="2"/>
 <circle cx="644" cy="162" r="7" fill="#D55181"/>
 <text x="664" y="169" font-size="20" fill="#ECEDEF" font-weight="700" text-anchor="start" letter-spacing="0.5">GPU</text>
-<text x="1142" y="168" font-size="15" fill="#8B8F96" font-weight="400" text-anchor="end">NVIDIA GeForce RTX 5060</text>
+<rect x="923" y="148" width="219" height="29" rx="9" fill="#1D1F23" stroke="#2C2E33" stroke-width="2"/>
+<text x="936" y="168" font-size="15" fill="#ECEDEF" font-weight="500" text-anchor="start">NVIDIA GeForce RTX 5060</text>
 <g transform="translate(736 302)" fill="none"><circle r="82" stroke="#D55181" stroke-opacity=".12" stroke-width="12"/><g transform="rotate(-90)" stroke="#D55181" stroke-linecap="round"><circle class="a3" r="82" stroke-opacity=".2" stroke-width="21.0"/><circle class="a3" r="82" stroke-width="12"/></g><g class="h4"><circle cy="-82" r="4.1" fill="#ECEDEF"/></g></g>
 <text x="736" y="309" font-size="38" fill="#ECEDEF" font-weight="600" text-anchor="middle" class="s s0">3%</text>
 <text x="736" y="309" font-size="38" fill="#ECEDEF" font-weight="600" text-anchor="middle" class="s s1">71%</text>
@@ -85,7 +89,8 @@
 <rect x="28" y="458" width="562" height="314" rx="22" fill="#17181A" stroke="#232428" stroke-width="2"/>
 <circle cx="62" cy="496" r="7" fill="#199E70"/>
 <text x="82" y="503" font-size="20" fill="#ECEDEF" font-weight="700" text-anchor="start" letter-spacing="0.5">MEMORY</text>
-<text x="560" y="502" font-size="15" fill="#8B8F96" font-weight="400" text-anchor="end">System Memory</text>
+<rect x="425" y="482" width="135" height="29" rx="9" fill="#1D1F23" stroke="#2C2E33" stroke-width="2"/>
+<text x="438" y="502" font-size="15" fill="#ECEDEF" font-weight="500" text-anchor="start">System Memory</text>
 <g transform="translate(154 636)" fill="none"><circle r="82" stroke="#199E70" stroke-opacity=".12" stroke-width="12"/><g transform="rotate(-90)" stroke="#199E70" stroke-linecap="round"><circle class="a5" r="82" stroke-opacity=".2" stroke-width="21.0"/><circle class="a5" r="82" stroke-width="12"/></g><g class="h6"><circle cy="-82" r="4.1" fill="#ECEDEF"/></g></g>
 <text x="154" y="643" font-size="38" fill="#ECEDEF" font-weight="600" text-anchor="middle" class="s s0">48%</text>
 <text x="154" y="643" font-size="38" fill="#ECEDEF" font-weight="600" text-anchor="middle" class="s s1">57%</text>
@@ -119,7 +124,11 @@
 <rect x="610" y="458" width="562" height="314" rx="22" fill="#17181A" stroke="#232428" stroke-width="2"/>
 <circle cx="644" cy="496" r="7" fill="#C98500"/>
 <text x="664" y="503" font-size="20" fill="#ECEDEF" font-weight="700" text-anchor="start" letter-spacing="0.5">STORAGE</text>
-<text x="1142" y="502" font-size="15" fill="#8B8F96" font-weight="400" text-anchor="end">System Drive</text>
+<rect x="890" y="482" width="252" height="29" rx="9" fill="#1D1F23" stroke="#2C2E33" stroke-width="2"/>
+<text x="903" y="502" font-size="15" fill="#ECEDEF" font-weight="500" text-anchor="start">WD Blue SN5100 500 GB</text>
+<rect x="1090" y="489" width="2" height="16" fill="#34363C"/>
+<rect x="1102" y="486" width="28" height="21" rx="6" fill="#2A2410"/>
+<text x="1115" y="502" font-size="15" fill="#E5B84A" font-weight="600" text-anchor="middle">C</text>
 <g transform="translate(736 636)" fill="none"><circle r="82" stroke="#C98500" stroke-opacity=".12" stroke-width="12"/><g transform="rotate(-90)" stroke="#C98500" stroke-linecap="round"><circle class="a7" r="82" stroke-opacity=".2" stroke-width="21.0"/><circle class="a7" r="82" stroke-width="12"/></g><g class="h8"><circle cy="-82" r="4.1" fill="#ECEDEF"/></g></g>
 <text x="736" y="643" font-size="38" fill="#ECEDEF" font-weight="600" text-anchor="middle" class="s s0">71%</text>
 <text x="736" y="643" font-size="38" fill="#ECEDEF" font-weight="600" text-anchor="middle" class="s s1">71%</text>

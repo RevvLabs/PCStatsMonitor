@@ -3,8 +3,86 @@
              x:Class="PCStatsMonitor.App.App"
              RequestedThemeVariant="Dark">
 
+  <!-- App accent (blue, from the dashboard palette) instead of the Windows accent
+       color, so sliders, toggles, radios and focus rings match the rest of the UI -->
+  <Application.Resources>
+    <Color x:Key="SystemAccentColor">#3987E5</Color>
+    <Color x:Key="SystemAccentColorLight1">#4F97EA</Color>
+    <Color x:Key="SystemAccentColorLight2">#6AA8EE</Color>
+    <Color x:Key="SystemAccentColorLight3">#8BBCF2</Color>
+    <Color x:Key="SystemAccentColorDark1">#2F74C9</Color>
+    <Color x:Key="SystemAccentColorDark2">#2761AA</Color>
+    <Color x:Key="SystemAccentColorDark3">#1F4E8A</Color>
+
+    <!-- Track halves for the capsule slider: a full-height transparent hit area with a
+         4px bar centered in it, so the whole 20px row is clickable -->
+    <ControlTheme x:Key="CapsuleTrackButton" TargetType="RepeatButton">
+      <Setter Property="Focusable" Value="False"/>
+      <Setter Property="Template">
+        <ControlTemplate>
+          <Border Background="Transparent">
+            <Border Height="4" CornerRadius="2" VerticalAlignment="Center"
+                    Background="{TemplateBinding Background}"/>
+          </Border>
+        </ControlTemplate>
+      </Setter>
+    </ControlTheme>
+  </Application.Resources>
+
   <Application.Styles>
     <FluentTheme />
+    <!-- Capsule-handle slider (all horizontal sliders): 4px track, 6×18 white pill.
+         Own template instead of Fluent's, whose thumb got clipped in compact rows. -->
+    <Style Selector="Slider:horizontal">
+      <Setter Property="MinHeight" Value="20"/>
+      <Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="Template">
+        <ControlTemplate>
+          <Grid Height="20" Background="Transparent">
+            <Border Name="TrackBackground" Height="4" CornerRadius="2"
+                    VerticalAlignment="Center" Background="#2A2C31"/>
+            <Track Name="PART_Track" Orientation="Horizontal"
+                   Minimum="{TemplateBinding Minimum}"
+                   Maximum="{TemplateBinding Maximum}"
+                   Value="{TemplateBinding Value, Mode=TwoWay}"
+                   IsDirectionReversed="{TemplateBinding IsDirectionReversed}">
+              <Track.DecreaseButton>
+                <RepeatButton Name="PART_DecreaseButton" Theme="{StaticResource CapsuleTrackButton}"/>
+              </Track.DecreaseButton>
+              <Track.IncreaseButton>
+                <RepeatButton Name="PART_IncreaseButton" Theme="{StaticResource CapsuleTrackButton}"
+                              Background="Transparent"/>
+              </Track.IncreaseButton>
+              <Thumb Name="thumb" Width="6" Height="18">
+                <Thumb.Template>
+                  <ControlTemplate>
+                    <Border Background="{TemplateBinding Background}" CornerRadius="3"/>
+                  </ControlTemplate>
+                </Thumb.Template>
+              </Thumb>
+            </Track>
+          </Grid>
+        </ControlTemplate>
+      </Setter>
+    </Style>
+    <Style Selector="Slider:horizontal /template/ RepeatButton#PART_DecreaseButton">
+      <Setter Property="Background" Value="{DynamicResource SystemAccentColor}"/>
+    </Style>
+    <Style Selector="Slider:horizontal:pointerover /template/ RepeatButton#PART_DecreaseButton">
+      <Setter Property="Background" Value="{DynamicResource SystemAccentColorLight1}"/>
+    </Style>
+    <Style Selector="Slider:horizontal:pointerover /template/ Border#TrackBackground">
+      <Setter Property="Background" Value="#33363C"/>
+    </Style>
+    <Style Selector="Slider:horizontal /template/ Thumb#thumb">
+      <Setter Property="Background" Value="#E6E7EA"/>
+    </Style>
+    <Style Selector="Slider:horizontal:pointerover /template/ Thumb#thumb">
+      <Setter Property="Background" Value="#FFFFFF"/>
+    </Style>
+    <Style Selector="Slider:horizontal /template/ Thumb#thumb:pressed">
+      <Setter Property="Background" Value="#CFE2FA"/>
+    </Style>
   </Application.Styles>
 
 </Application>
