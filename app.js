@@ -304,10 +304,10 @@ function loop(t) {
     fillPill();
     if (reduced.matches) drawFrames(t); // an occasional still, not a moving strip
   }
-  if (!reduced.matches) {
-    if (visible.has(scene)) drawGame(t / 1000);
-    if (visible.has(strip)) drawFrames(t);
-  }
+  // The car always drives (it's the stand-in game the overlay sits on); the frame
+  // strip still honours reduced motion
+  if (visible.has(scene)) drawGame(t / 1000);
+  if (!reduced.matches && visible.has(strip)) drawFrames(t);
   requestAnimationFrame(loop);
 }
 
