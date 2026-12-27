@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>PC Stats Monitor: hardware gauges and an FPS overlay for Windows</title>
-<meta name="description" content="Live CPU, GPU, memory and storage gauges, plus a click-through FPS overlay for your games. Free and open source for Windows 10 and 11.">
+<meta name="description" content="Live CPU, GPU, memory and storage gauges, a click-through FPS overlay for your games, and brightness and contrast control for your monitors. Free and open source for Windows 10 and 11.">
 <meta name="theme-color" content="#0F0F10">
 <meta property="og:type" content="website">
 <meta property="og:title" content="PC Stats Monitor">
@@ -26,6 +26,7 @@
   <nav aria-label="Main">
     <a class="opt" href="#overlay">Overlay</a>
     <a class="opt" href="#fps">FPS counter</a>
+    <a class="opt" href="#brightness">Brightness</a>
     <a class="opt" href="#install">Install</a>
     <a href="https://github.com/RevvLabs/PCStatsMonitor">GitHub</a>
   </nav>
@@ -45,7 +46,7 @@
 
     <div class="demo">
       <div class="app" id="app" role="group" aria-label="Dashboard demo with simulated numbers">
-        <div class="titlebar"><span class="mark"><b>PC STATS</b> MONITOR</span><span class="live">LIVE</span></div>
+        <div class="titlebar"><span class="mark"><b>PC STATS</b> MONITOR</span><span class="chip board">Gigabyte B860M EAGLE WIFI6</span><span class="live">Live</span></div>
         <div class="cards" id="cards"></div>
       </div>
       <div class="try">
@@ -57,8 +58,13 @@
         </fieldset>
         <label class="switch"><input type="checkbox" id="potato"><span>Potato mode</span></label>
         <label class="switch"><input type="checkbox" id="mono"><span>Monotone</span></label>
+        <fieldset class="seg" id="unit">
+          <legend>Temperature</legend>
+          <label><input type="radio" name="unit" value="c" checked><span>°C</span></label>
+          <label><input type="radio" name="unit" value="f"><span>°F</span></label>
+        </fieldset>
       </div>
-      <p class="fine">This demo uses simulated numbers. Potato mode and Monotone are real settings: one drops the rings and animation to save resources, the other drops the color.</p>
+      <p class="fine">This demo uses simulated numbers. Potato mode, Monotone and the temperature unit are real settings: one drops the rings and animation to save resources, one drops the color, and the last switches every reading between Celsius and Fahrenheit.</p>
     </div>
   </section>
 
@@ -116,7 +122,7 @@
         <label class="switch"><input type="checkbox" name="icons"><span>Icons</span></label>
       </fieldset>
     </form>
-    <p class="wrap fine keys"><kbd>Alt</kbd> + <kbd>M</kbd> hides and shows it, in your games and on this page. In the app you can also pick the monitor, font and exact pixel offset.</p>
+    <p class="wrap fine keys"><kbd>Alt</kbd> + <kbd>M</kbd> hides and shows it, in your games and on this page. In the app you can also pick the monitor, font and exact pixel offset, and see a live preview while you do.</p>
   </section>
 
   <section id="fps" class="wrap">
@@ -136,19 +142,55 @@
     <p class="works">Works with DirectX 9, 10, 11 and 12, Vulkan and OpenGL, in borderless and exclusive fullscreen.</p>
   </section>
 
+  <section id="brightness" class="wrap bright">
+    <div class="intro">
+      <h2>Brightness and contrast, per monitor</h2>
+      <p>Change each screen's real backlight and contrast from the app, the same as pressing its menu buttons. Try it on this one.</p>
+    </div>
+    <div class="bright-demo">
+      <div class="screen" id="screen" role="img" aria-label="A monitor showing a landscape that gets brighter or darker with the sliders"><div class="pic"></div></div>
+      <div class="mon-card">
+        <header><b>DELL U2723QE</b><span class="tag">DDC/CI</span></header>
+        <label class="cap"><span>Brightness</span><input type="range" id="bri" min="0" max="100" value="70"><output id="briOut">70</output></label>
+        <label class="cap"><span>Contrast</span><input type="range" id="con" min="0" max="100" value="55"><output id="conOut">55</output></label>
+        <div class="presets">
+          <button type="button" data-b="80" data-c="60">Day 80 / 60</button>
+          <button type="button" data-b="25" data-c="45">Night 25 / 45</button>
+        </div>
+      </div>
+    </div>
+    <ul class="points">
+      <li><b>DDC/CI for external monitors</b>, the same standard the monitor's own buttons use. Laptop screens get brightness through Windows.</li>
+      <li><b>Link all</b> moves every monitor together, and <b>Day</b> and <b>Night</b> presets set them in one click.</li>
+      <li>Values come from the monitors themselves, so nothing fights Night Light or your colour profile.</li>
+    </ul>
+  </section>
+
+  <section id="shortcuts" class="wrap shortcuts">
+    <div class="intro">
+      <h2>Shortcuts that work in any game</h2>
+      <p>Open the dashboard, jump to settings or toggle the overlay from anywhere. Change any of them, or turn one off, in Settings → Shortcuts.</p>
+    </div>
+    <dl class="keylist">
+      <div><dt>Open the dashboard</dt><dd><kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>P</kbd></dd></div>
+      <div><dt>Open settings</dt><dd><kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>S</kbd></dd></div>
+      <div><dt>Show or hide the overlay</dt><dd><kbd>Alt</kbd> + <kbd>M</kbd></dd></div>
+    </dl>
+  </section>
+
   <section class="wrap reads">
     <div class="intro">
       <h2>What it reads</h2>
-      <p>You see whatever your hardware reports. If a sensor isn't there, the rest still works.</p>
+      <p>You see whatever your hardware reports, in °C or °F. If a sensor isn't there, the rest still works.</p>
     </div>
     <dl>
       <div style="--c:var(--cpu)"><dt>CPU</dt><dd>Load, temperature, clock speed, power draw, fan speed</dd></div>
       <div style="--c:var(--gpu)"><dt>GPU</dt><dd>Load, temperature, power draw, fan speed, VRAM in use</dd></div>
       <div style="--c:var(--mem)"><dt>Memory</dt><dd>Total, used and free RAM</dd></div>
-      <div style="--c:var(--sto)"><dt>Storage</dt><dd>Temperature, used space, activity and remaining life, for each drive</dd></div>
+      <div style="--c:var(--sto)"><dt>Storage</dt><dd>Temperature, used space, activity and remaining life, for each drive, with its partitions tagged</dd></div>
     </dl>
     <figure>
-      <img src="dashboard.png" width="700" height="489" loading="lazy" alt="The PC Stats Monitor window on Windows, showing an idle PC: CPU at 7%, GPU at 3%, memory at 48% and storage at 71%">
+      <img src="dashboard.png" width="700" height="489" loading="lazy" alt="The PC Stats Monitor window on Windows, showing an idle PC: CPU at 7%, GPU at 7%, memory at 67% and storage at 68%">
       <figcaption>The real app on an idle PC.</figcaption>
     </figure>
   </section>

@@ -30,14 +30,17 @@ function sample() {
 
 const R = 42, C = 2 * Math.PI * R;
 const gb = v => v.toFixed(1) + " GB";
+// Same rule as the app's TemperatureFormat: °F never shows decimals
+let unit = "c";
+const temp = (c, digits = 1) => unit === "f" ? Math.round(c * 9 / 5 + 32) + "°F" : c.toFixed(digits) + "°C";
 const PANELS = [
   { key: "cpu", name: "CPU", sub: "Intel Core Ultra 5 225F", caption: "Load", pct: () => now.cpu, rows: {
-    "Temperature": () => now.cpuT.toFixed(1) + "°C",
+    "Temperature": () => temp(now.cpuT),
     "Clock": () => now.ghz < 1 ? Math.round(now.ghz * 1000) + " MHz" : now.ghz.toFixed(2) + " GHz",
     "Power draw": () => now.cpuW.toFixed(1) + " W",
     "Fan speed": () => Math.round(now.cpuFan) + " RPM" } },
   { key: "gpu", name: "GPU", sub: "NVIDIA GeForce RTX 5060", caption: "Load", pct: () => now.gpu, rows: {
-    "Temperature": () => now.gpuT.toFixed(1) + "°C",
+    "Temperature": () => temp(now.gpuT),
     "Power draw": () => now.gpuW.toFixed(1) + " W",
     "Fan speed": () => (now.gpuFan < 300 ? 0 : Math.round(now.gpuFan)) + " RPM",
     "VRAM used": () => gb(now.vram) } },
@@ -46,8 +49,8 @@ const PANELS = [
     "Used RAM": () => gb(TOTAL_RAM * now.ram / 100),
     "Free RAM": () => gb(TOTAL_RAM * (1 - now.ram / 100)),
     "Usage": () => now.ram.toFixed(1) + "%" } },
-  { key: "sto", name: "STORAGE", sub: "System Drive", caption: "Used", pct: () => 71, rows: {
-    "Temperature": () => now.diskT.toFixed(1) + "°C",
+  { key: "sto", name: "STORAGE", sub: "WD Blue SN5100 500 GB", tags: ["C"], caption: "Used", pct: () => 71, rows: {
+    "Temperature": () => temp(now.diskT),
     "Used space": () => "332 / 465 GB",
     "Activity": () => Math.round(now.disk) + "%",
     "Drive life": () => "99%" } },
@@ -57,7 +60,8 @@ for (const p of PANELS) {
   const el = document.createElement("div");
   el.className = "card";
   el.style.setProperty("--c", `var(--${p.key})`);
-  el.innerHTML = `<header><b>${p.name}</b><span>${p.sub}</span></header><div class="in">
+  const tags = (p.tags || []).map(t => `<em>${t}</em>`).join("");
+  el.innerHTML = `<header><b>${p.name}</b><span class="chip" title="${p.sub}"><span>${p.sub}</span>${tags ? `<i></i>${tags}` : ""}</span></header><div class="in">
     <div class="gauge"><svg viewBox="0 0 100 100" aria-hidden="true"><circle class="track" cx="50" cy="50" r="${R}"/>
       <g transform="rotate(-90 50 50)"><circle class="glow" cx="50" cy="50" r="${R}"/><circle class="arc" cx="50" cy="50" r="${R}"/>
       <circle class="head" cx="${50 + R}" cy="50" r="2.4"/></g></svg><p><span>0%</span><small>${p.caption}</small></p></div>
@@ -116,8 +120,9 @@ function refresh() {
 
 const potato = $("#potato"), mono = $("#mono");
 potato.addEventListener("change", () => { $("#app").classList.toggle("potato", potato.checked); refresh(); });
-mono.addEventListener("change", () => $("#app").classList.toggle("mono", mono.checked));
+mono.addEventListener("change", () => { $("#app").classList.toggle("mono", mono.checked); stylePill(); });
 $("#workload").addEventListener("change", e => { work = e.target.value; sample(); refresh(); });
+$("#unit").addEventListener("change", e => { unit = e.target.value; refresh(); });
 
 /* ---------- Overlay ---------- */
 
@@ -131,17 +136,25 @@ const ICONS = {
   disk: "M1.5,4.5 H14.5 V11.5 H1.5 Z M3.5,8 H7.5 M10.5,7 H12.5 V9 H10.5 Z",
 };
 let fps = 0;
+// [value, dimmer secondary] — the app's OverlayPill splits them the same way
 const readings = {
-  fps: () => fps || "–",
-  cpu: t => Math.round(now.cpu) + "%" + (t ? ` · ${Math.round(now.cpuT)}°C` : ""),
-  gpu: t => Math.round(now.gpu) + "%" + (t ? ` · ${Math.round(now.gpuT)}°C` : ""),
-  ram: () => `${gb(TOTAL_RAM * now.ram / 100)} · ${Math.round(now.ram)}%`,
-  disk: t => Math.round(now.disk) + "%" + (t ? ` · ${Math.round(now.diskT)}°C` : ""),
+  fps: () => [fps || "–", form.icons.checked ? "FPS" : ""],
+  cpu: t => [Math.round(now.cpu) + "%", t ? temp(now.cpuT, 0) : ""],
+  gpu: t => [Math.round(now.gpu) + "%", t ? temp(now.gpuT, 0) : ""],
+  ram: () => [Math.round(now.ram) + "%", gb(TOTAL_RAM * now.ram / 100)],
+  disk: t => [Math.round(now.disk) + "%", t ? temp(now.diskT, 0) : ""],
 };
+const TINT = { fps: "var(--ink)", cpu: "var(--cpu)", gpu: "var(--gpu)", ram: "var(--mem)", disk: "var(--sto)" };
 const SIZES = { small: 14, medium: 17, large: 22 };
 
 function fillPill() {
-  for (const el of pill.children) el.lastChild.textContent = readings[el.dataset.k](form.temps.checked);
+  for (const el of pill.children) {
+    const [value, extra] = readings[el.dataset.k](form.temps.checked);
+    el.querySelector("b").textContent = value;
+    const dim = el.querySelector("small");
+    dim.textContent = extra;
+    dim.hidden = !extra;
+  }
   fitPill();
 }
 
@@ -161,9 +174,10 @@ function stylePill() {
   pill.replaceChildren(...Object.keys(ICONS).filter(k => form[k].checked).map(k => {
     const el = document.createElement("span");
     el.dataset.k = k;
-    el.innerHTML = form.icons.checked
-      ? `<svg viewBox="0 0 16 16" role="img" aria-label="${k}"><path d="${ICONS[k]}"/></svg><b></b>`
-      : `<i>${k.toUpperCase()}</i><b></b>`;
+    el.style.setProperty("--t", mono.checked ? "#c9cbcf" : TINT[k]);
+    el.innerHTML = (form.icons.checked
+      ? `<svg viewBox="0 0 16 16" role="img" aria-label="${k}"><path d="${ICONS[k]}"/></svg>`
+      : `<i>${k.toUpperCase()}</i>`) + "<b></b><small></small>";
     return el;
   }));
   const alpha = +form.opacity.value, bare = form.bg.value === "none" || alpha === 0;
@@ -175,6 +189,7 @@ function stylePill() {
   pill.style.display = pill.children.length ? "" : "none";
   form.opacity.disabled = form.bg.value === "none";
   $("#opacityOut").textContent = alpha + "%";
+  form.opacity.style.setProperty("--p", alpha + "%");
   fillPill();
 }
 form.addEventListener("input", stylePill);
@@ -303,6 +318,23 @@ const watcher = new IntersectionObserver(entries => {
 watcher.observe(scene);
 watcher.observe(strip);
 addEventListener("resize", () => { fitPill(); drawGame(performance.now() / 1000); });
+
+/* ---------- Brightness and contrast ---------- */
+
+const bri = $("#bri"), con = $("#con"), screenPic = $("#screen .pic");
+function paintScreen() {
+  $("#briOut").textContent = bri.value;
+  $("#conOut").textContent = con.value;
+  // 50 = the panel's neutral point, like a monitor's own menu
+  screenPic.style.filter = `brightness(${.35 + bri.value / 100 * .95}) contrast(${.5 + con.value / 100})`;
+  for (const r of [bri, con]) r.style.setProperty("--p", r.value + "%");
+}
+bri.addEventListener("input", paintScreen);
+con.addEventListener("input", paintScreen);
+document.querySelectorAll(".presets button").forEach(b => b.addEventListener("click", () => {
+  bri.value = b.dataset.b; con.value = b.dataset.c; paintScreen();
+}));
+paintScreen();
 
 /* ---------- Latest release ---------- */
 
